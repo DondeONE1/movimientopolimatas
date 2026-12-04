@@ -1,0 +1,1812 @@
+<!doctype html>
+<html lang="es">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <meta name="description" content="Polímatas: red de colaboradores y movimiento mundial por la apropiación social de la inteligencia artificial. Convoca Daniel Hernández. Únete por Telegram o llena el formulario Quiero colaborar." />
+    <link rel="icon" href="data:," />
+    <title>Polímatas: movimiento por la apropiación de la IA</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Libre+Franklin:ital,wght@0,500;0,700;0,900;1,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,6..72,400&display=swap" rel="stylesheet" />
+    <style>
+      :root {
+        --bg: #f4eedd;
+        --surface: #fdf9ee;
+        --surface-2: #ece3cb;
+        --ink: #211c14;
+        --ink-soft: #5c5340;
+        --line: #d8cbab;
+        --accent: #a93420;
+        --accent-strong: #8c2a18;
+        --accent-ink: #fdf6e9;
+        --gold: #b57e14;
+        --band: #1a1712;
+        --band-2: #26221a;
+        --band-ink: #f3ecda;
+        --band-soft: #c9bda0;
+        --tg: #1c7fb8;
+        --tg-strong: #166a99;
+        --radius: 14px;
+        --font-d: "Libre Franklin", "Arial Narrow", sans-serif;
+        --font-b: "Newsreader", Georgia, serif;
+        --font-ui: "Libre Franklin", system-ui, sans-serif;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --bg: #131109;
+          --surface: #1d1a12;
+          --surface-2: #26221a;
+          --ink: #f0e7d2;
+          --ink-soft: #b3a888;
+          --line: #3d3728;
+          --accent: #e0684c;
+          --accent-strong: #ef7f63;
+          --accent-ink: #1c130c;
+          --gold: #dfa83c;
+          --band: #0d0b07;
+          --band-2: #1a1712;
+          --band-ink: #f3ecda;
+          --band-soft: #b3a888;
+          --tg: #2aabee;
+          --tg-strong: #4dbcf3;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+        * { transition: none !important; animation: none !important; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: var(--font-b);
+        font-size: 1.125rem;
+        line-height: 1.6;
+      }
+      img { max-width: 100%; display: block; }
+      a { color: var(--accent); }
+      button, [role="button"], select, summary,
+      input:not([type="checkbox"], [type="radio"]), textarea { min-height: 2.75rem; }
+      :focus-visible { outline: 3px solid var(--gold); outline-offset: 2px; }
+
+      .wrap { max-width: 72rem; margin: 0 auto; padding: 0 1.25rem; }
+
+      /* ---------- Barra superior ---------- */
+      .topbar {
+        position: sticky; top: 0; z-index: 40;
+        background: var(--band);
+        color: var(--band-ink);
+        border-bottom: 3px solid var(--accent);
+      }
+      .topbar-in {
+        display: flex; align-items: center; gap: 1rem;
+        padding-top: .55rem; padding-bottom: .55rem;
+      }
+      .brand {
+        font-family: var(--font-d); font-weight: 900; letter-spacing: .04em;
+        text-transform: uppercase; font-size: 1.05rem; color: var(--band-ink);
+        text-decoration: none; white-space: nowrap;
+      }
+      .brand span { color: var(--gold); }
+      nav.main { margin-left: auto; display: flex; gap: .25rem; flex-wrap: wrap; }
+      nav.main a {
+        color: var(--band-ink); text-decoration: none;
+        font-family: var(--font-ui); font-size: .82rem; font-weight: 700;
+        letter-spacing: .05em; text-transform: uppercase;
+        padding: .5rem .6rem; border-radius: 8px;
+        display: inline-flex; align-items: center; min-height: 2.75rem;
+      }
+      nav.main a:hover { background: var(--band-2); }
+      @media (max-width: 56rem) { nav.main a:not(.nav-cta) { display: none; } }
+      nav.main a.nav-cta { background: var(--tg); color: #fff; }
+      nav.main a.nav-cta:hover { background: var(--tg-strong); }
+
+      /* ---------- Hero ---------- */
+      .hero { background: var(--band); color: var(--band-ink); }
+      .hero-in { padding: 2.5rem 0 0; }
+      .hero-kicker {
+        font-family: var(--font-ui); font-weight: 700; font-size: .85rem;
+        letter-spacing: .22em; text-transform: uppercase; color: var(--gold);
+        margin: 0 0 .9rem;
+      }
+      h1 {
+        font-family: var(--font-d); font-weight: 900;
+        font-size: clamp(2.5rem, 7vw, 3.6rem);
+        line-height: 1.02; letter-spacing: -.01em;
+        margin: 0 0 1rem; text-transform: uppercase;
+      }
+      h1 .rojo { color: var(--accent); }
+      @media (prefers-color-scheme: dark) { h1 .rojo { color: #ef7f63; } }
+      .hero-lede { font-size: clamp(1.15rem, 2.6vw, 1.4rem); max-width: 42rem; color: var(--band-ink); margin: 0 0 1.6rem; }
+      .hero-lede strong { color: var(--gold); font-weight: 500; }
+      .hero-actions { display: flex; gap: .8rem; flex-wrap: wrap; padding-bottom: 2.2rem; }
+      .hero-img {
+        border-top: 3px solid var(--gold);
+        width: 100%; height: auto;
+      }
+      .hero-caption {
+        font-family: var(--font-ui); font-size: .8rem; color: var(--band-soft);
+        padding: .6rem 0 1.4rem; margin: 0;
+      }
+
+      .btn {
+        display: inline-flex; align-items: center; gap: .55rem;
+        font-family: var(--font-ui); font-weight: 700; font-size: 1rem;
+        text-decoration: none; border-radius: 10px;
+        padding: .8rem 1.4rem; min-height: 3.25rem;
+        border: 2px solid transparent; cursor: pointer;
+        transition: transform .15s ease, background .15s ease;
+      }
+      .btn:active { transform: scale(.98); }
+      .btn-tg { background: var(--tg); color: #fff; }
+      .btn-tg:hover { background: var(--tg-strong); }
+      .btn-correo { background: var(--accent); color: var(--accent-ink); }
+      .btn-correo:hover { background: var(--accent-strong); }
+      @media (prefers-color-scheme: light) { .btn-correo { color: #fdf6e9; } }
+      .tg-nota { font-size: .92rem; color: var(--band-soft); margin: .9rem 0 0; max-width: 26rem; }
+      .form-aviso { background: var(--surface-2); border: 1px solid var(--line); border-radius: 10px; padding: .8rem 1rem; font-size: .95rem; color: var(--ink); margin: 0; display: none; }
+      .form-aviso.visible { display: block; }
+      .btn-ghost { border-color: var(--band-soft); color: var(--band-ink); background: transparent; }
+      .btn-ghost:hover { border-color: var(--gold); color: var(--gold); }
+      .btn svg { width: 1.25rem; height: 1.25rem; flex: none; }
+
+      /* ---------- Secciones ---------- */
+      section { padding: 3.2rem 0; }
+      section + section { border-top: 1px solid var(--line); }
+      .sec-head { max-width: 46rem; margin-bottom: 2rem; }
+      .sec-tag {
+        font-family: var(--font-ui); font-weight: 700; font-size: .8rem;
+        letter-spacing: .2em; text-transform: uppercase; color: var(--accent);
+        margin: 0 0 .5rem;
+      }
+      h2 {
+        font-family: var(--font-d); font-weight: 900;
+        font-size: clamp(1.7rem, 4.5vw, 2.4rem);
+        line-height: 1.08; margin: 0 0 .7rem; text-transform: uppercase; letter-spacing: -.01em;
+      }
+      .sec-head p { color: var(--ink-soft); margin: 0; font-size: 1.15rem; }
+      h3 { font-family: var(--font-d); font-weight: 700; font-size: 1.2rem; margin: 0 0 .5rem; line-height: 1.25; }
+
+      /* Manifiesto */
+      .tesis { display: grid; gap: 1rem; }
+      @media (min-width: 48rem) { .tesis { grid-template-columns: 1fr 1fr; } }
+      .tesis-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-top: 5px solid var(--accent); border-radius: var(--radius);
+        padding: 1.4rem 1.5rem;
+      }
+      .tesis-card p { margin: 0; }
+      .tesis-card .vs {
+        font-family: var(--font-d); font-weight: 900; font-size: 1.35rem;
+        line-height: 1.3; margin-bottom: .6rem;
+      }
+      .tesis-card .vs em { color: var(--accent); font-style: normal; }
+
+      /* Perfil */
+      .perfil { display: grid; gap: 1.6rem; }
+      @media (min-width: 52rem) { .perfil { grid-template-columns: 5fr 7fr; align-items: start; } }
+      .perfil-card {
+        background: var(--band); color: var(--band-ink);
+        border-radius: var(--radius); padding: 1.8rem;
+      }
+      .perfil-card .avatar {
+        width: 4.5rem; height: 4.5rem; border-radius: 50%;
+        background: var(--accent); color: var(--accent-ink);
+        display: flex; align-items: center; justify-content: center;
+        font-family: var(--font-d); font-weight: 900; font-size: 1.6rem;
+        margin-bottom: 1rem; border: 3px solid var(--gold);
+      }
+      @media (prefers-color-scheme: light) { .perfil-card .avatar { color: #fdf6e9; } }
+      .perfil-card h3 { font-size: 1.6rem; color: var(--band-ink); }
+      .perfil-card .rol { color: var(--gold); font-family: var(--font-ui); font-weight: 700; font-size: .9rem; letter-spacing: .08em; text-transform: uppercase; margin: 0 0 1rem; }
+      .perfil-card p { color: var(--band-ink); }
+      .credenciales { list-style: none; margin: 1.2rem 0 0; padding: 1.2rem 0 0; border-top: 1px solid var(--band-2); display: grid; gap: .55rem; }
+      .credenciales li { display: flex; gap: .6rem; align-items: baseline; font-size: 1.02rem; }
+      .credenciales li::before { content: ""; width: .5rem; height: .5rem; background: var(--gold); flex: none; transform: translateY(-.1rem) rotate(45deg); }
+      .chips { display: flex; flex-wrap: wrap; gap: .5rem; margin-top: 1rem; }
+      .chip {
+        font-family: var(--font-ui); font-size: .82rem; font-weight: 700;
+        border: 1.5px solid var(--ink-soft); color: var(--ink);
+        border-radius: 999px; padding: .35rem .8rem;
+      }
+      .chip.nuevo { border-color: var(--accent); color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); }
+
+      /* Intereses ampliados de Daniel */
+      .intereses-detalle { margin-top: 2.2rem; }
+      .intereses-detalle > h3 { font-size: 1.35rem; margin-bottom: .4rem; }
+      .intereses-detalle > p { color: var(--ink-soft); margin: 0 0 1.2rem; max-width: 44rem; }
+      .intereses-grid { display: grid; gap: 1rem; }
+      @media (min-width: 48rem) { .intereses-grid { grid-template-columns: 1fr 1fr; } .interes:last-child { grid-column: span 2; } }
+      .interes {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 1.35rem 1.45rem;
+      }
+      .interes .interes-num {
+        font-family: var(--font-ui); font-size: .78rem; font-weight: 700;
+        letter-spacing: .14em; text-transform: uppercase; color: var(--gold);
+        margin: 0 0 .35rem;
+      }
+      .interes h4 { font-family: var(--font-d); font-weight: 700; font-size: 1.18rem; line-height: 1.25; margin: 0 0 .7rem; }
+      .interes ul { list-style: none; margin: 0; padding: 0; display: grid; gap: .55rem; }
+      .interes li { display: flex; gap: .6rem; align-items: baseline; font-size: 1rem; line-height: 1.5; color: var(--ink-soft); }
+      .interes li::before { content: ""; width: .45rem; height: .45rem; background: var(--accent); flex: none; transform: translateY(-.08rem) rotate(45deg); }
+      .interes li strong { color: var(--ink); font-weight: 600; }
+
+      /* Proyectos */
+      .proyectos { display: grid; gap: 1rem; }
+      @media (min-width: 48rem) { .proyectos { grid-template-columns: 1fr 1fr; } }
+      .proy {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 1.5rem;
+        display: flex; flex-direction: column; gap: .4rem;
+      }
+      .proy .icono {
+        width: 3rem; height: 3rem; border-radius: 10px;
+        background: var(--surface-2); color: var(--accent);
+        display: flex; align-items: center; justify-content: center; margin-bottom: .5rem;
+      }
+      .proy .icono svg { width: 1.6rem; height: 1.6rem; }
+      .proy p { margin: 0; color: var(--ink-soft); }
+      .proy.destacado {
+        background: var(--band); color: var(--band-ink);
+        border-color: var(--band);
+      }
+      @media (min-width: 48rem) { .proy.destacado { grid-column: span 2; } }
+      .proy.destacado .icono { background: var(--band-2); color: var(--gold); }
+      .proy.destacado p { color: var(--band-soft); }
+      .proy.destacado h3 { color: var(--band-ink); font-size: 1.45rem; }
+      .proy .sumate { margin-top: auto; padding-top: .9rem; font-family: var(--font-ui); font-weight: 700; font-size: .95rem; }
+
+      /* Praxis */
+      .pasos { display: grid; gap: 1rem; counter-reset: paso; }
+      @media (min-width: 48rem) { .pasos { grid-template-columns: repeat(3, 1fr); } }
+      .paso { border-left: 3px solid var(--gold); padding: .2rem 0 .2rem 1.1rem; }
+      .paso .num {
+        font-family: var(--font-d); font-weight: 900; font-size: 2rem;
+        color: var(--accent); line-height: 1; display: block; margin-bottom: .4rem;
+      }
+      .paso p { margin: 0; color: var(--ink-soft); }
+
+      /* Publicación semanal */
+      .pub-semana {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); overflow: hidden;
+      }
+      .pub-banner {
+        background: var(--accent); color: var(--accent-ink);
+        font-family: var(--font-ui); font-weight: 700; font-size: .85rem;
+        letter-spacing: .14em; text-transform: uppercase;
+        padding: .7rem 1.5rem; display: flex; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+      }
+      @media (prefers-color-scheme: light) { .pub-banner { color: #fdf6e9; } }
+      .pub-body { padding: 1.6rem 1.5rem 1.8rem; }
+      .pub-body h3 { font-size: 1.65rem; }
+      .pub-meta { font-family: var(--font-ui); font-size: .9rem; color: var(--ink-soft); margin: 0 0 1rem; }
+      .pub-body p { max-width: 44rem; }
+      .pub-body .idea {
+        border-left: 4px solid var(--gold); padding-left: 1rem;
+        font-size: 1.2rem; font-weight: 500;
+      }
+      .archivo { margin-top: 1.6rem; }
+      .archivo h3 { margin-bottom: .8rem; }
+      .archivo-lista { list-style: none; margin: 0; padding: 0; display: grid; gap: .5rem; }
+      @media (min-width: 48rem) { .archivo-lista { grid-template-columns: 1fr 1fr; } }
+      .archivo-lista button {
+        width: 100%; text-align: left; cursor: pointer;
+        background: var(--surface); color: var(--ink);
+        border: 1px solid var(--line); border-radius: 10px;
+        font-family: var(--font-ui); font-size: .98rem; font-weight: 500;
+        padding: .8rem 1rem; display: flex; justify-content: space-between; align-items: center; gap: .8rem;
+      }
+      .archivo-lista button:hover { border-color: var(--accent); }
+      .archivo-lista button[aria-current="true"] { border-color: var(--accent); background: var(--surface-2); font-weight: 700; }
+      .archivo-lista .cuando { font-size: .78rem; color: var(--ink-soft); white-space: nowrap; font-weight: 700; text-transform: uppercase; letter-spacing: .06em; }
+      .archivo-lista .cuando.ahora { color: var(--accent); }
+
+      /* Biblioteca crítica */
+      .bib-intro { max-width: 46rem; display: grid; gap: 1rem; margin-bottom: 2rem; }
+      .bib-intro p { margin: 0; }
+      .bib-intro .bib-frase {
+        font-size: 1.3rem; font-weight: 500; line-height: 1.45;
+        border-left: 4px solid var(--gold); padding-left: 1rem;
+      }
+      .bib-cifras { display: flex; flex-wrap: wrap; gap: .6rem; margin: 0 0 2rem; }
+      .bib-cifra {
+        font-family: var(--font-ui); font-size: .9rem; font-weight: 700;
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: 999px; padding: .45rem .95rem;
+      }
+      .bib-cifra strong { color: var(--accent); font-family: var(--font-d); }
+      .bib-partida { margin-bottom: 2.4rem; }
+      .bib-partida > h3 { font-size: 1.35rem; margin-bottom: .4rem; }
+      .bib-partida > p { color: var(--ink-soft); margin: 0 0 1.2rem; max-width: 44rem; }
+      .bib-areas { display: grid; gap: 1.4rem; }
+      @media (min-width: 48rem) { .bib-areas { grid-template-columns: repeat(3, 1fr); } }
+      .bib-area h4 {
+        font-family: var(--font-ui); font-size: .85rem; font-weight: 700;
+        letter-spacing: .14em; text-transform: uppercase; color: var(--accent);
+        margin: 0 0 .7rem; padding-bottom: .5rem; border-bottom: 2px solid var(--gold);
+      }
+      .bib-area article { margin-bottom: 1.1rem; }
+      .bib-area article:last-child { margin-bottom: 0; }
+      .bib-area h5 { font-family: var(--font-d); font-weight: 700; font-size: 1.02rem; margin: 0 0 .25rem; line-height: 1.3; }
+      .bib-area .autor { font-family: var(--font-ui); font-size: .85rem; font-weight: 700; color: var(--gold); margin: 0 0 .3rem; }
+      .bib-area p { font-size: .98rem; margin: 0; color: var(--ink-soft); }
+      .bib-controles {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 1.2rem;
+        display: grid; gap: 1rem; margin-bottom: 1.4rem;
+      }
+      @media (min-width: 48rem) { .bib-controles { grid-template-columns: 1fr 1fr; } }
+      .bib-controles .campo { display: grid; gap: .35rem; }
+      .bib-controles label { font-family: var(--font-ui); font-weight: 700; font-size: .9rem; }
+      .bib-controles input, .bib-controles select {
+        font-family: var(--font-ui); font-size: 1rem; color: var(--ink);
+        background: var(--bg); border: 1.5px solid var(--line);
+        border-radius: 10px; padding: .7rem .9rem; width: 100%;
+      }
+      .bib-controles input:focus, .bib-controles select:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 45%, transparent); }
+      .bib-estado { font-family: var(--font-ui); font-size: .95rem; color: var(--ink-soft); margin: 0 0 1.2rem; }
+      .bib-estado strong { color: var(--ink); }
+      .bib-bloque-t {
+        font-family: var(--font-d); font-weight: 900; font-size: 1.25rem;
+        line-height: 1.2; margin: 2rem 0 1rem; text-transform: uppercase; letter-spacing: -.01em;
+      }
+      .bib-bloque-t:first-child { margin-top: 0; }
+      .bib-bloque-t .rango { color: var(--accent); }
+      .bib-grid { display: grid; gap: 1rem; }
+      @media (min-width: 48rem) { .bib-grid { grid-template-columns: 1fr 1fr; } }
+      .bib-card {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 1.2rem 1.3rem;
+      }
+      .bib-card .bib-num {
+        font-family: var(--font-ui); font-size: .78rem; font-weight: 700;
+        letter-spacing: .1em; color: var(--accent); margin: 0 0 .35rem;
+      }
+      .bib-card h4 { font-family: var(--font-d); font-weight: 700; font-size: 1.12rem; line-height: 1.3; margin: 0 0 .3rem; }
+      .bib-card .bib-autor { font-family: var(--font-ui); font-size: .88rem; font-weight: 700; color: var(--gold); margin: 0 0 .55rem; }
+      .bib-card .bib-ej { margin: 0; font-size: 1rem; color: var(--ink-soft); }
+      .bib-card .bib-ej::before { content: "Ejemplo · "; font-family: var(--font-ui); font-weight: 700; font-size: .82rem; letter-spacing: .06em; text-transform: uppercase; color: var(--ink); }
+      .bib-mas { display: flex; justify-content: center; margin-top: 1.8rem; }
+      .bib-vacio {
+        background: var(--surface-2); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 1.4rem; text-align: center;
+      }
+      .bib-vacio p { margin: 0; }
+
+      /* Colaborar / formulario */
+      .colaborar-grid { display: grid; gap: 1.8rem; }
+      @media (min-width: 52rem) { .colaborar-grid { grid-template-columns: 5fr 7fr; align-items: start; } }
+      form.compilador {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 1.6rem;
+        display: grid; gap: 1rem;
+      }
+      .campo { display: grid; gap: .35rem; }
+      .campo label { font-family: var(--font-ui); font-weight: 700; font-size: .9rem; }
+      .campo input, .campo select, .campo textarea {
+        font-family: var(--font-ui); font-size: 1rem; color: var(--ink);
+        background: var(--bg); border: 1.5px solid var(--line);
+        border-radius: 10px; padding: .7rem .9rem; width: 100%;
+      }
+      .campo textarea { min-height: 5.5rem; resize: vertical; }
+      .campo input:focus, .campo select:focus, .campo textarea:focus { border-color: var(--accent); outline: none; box-shadow: 0 0 0 3px color-mix(in srgb, var(--gold) 45%, transparent); }
+      .form-nota { font-size: .95rem; color: var(--ink-soft); margin: 0; }
+      .directo {
+        background: var(--band); color: var(--band-ink);
+        border-radius: var(--radius); padding: 1.8rem;
+      }
+      .directo h3 { color: var(--band-ink); font-size: 1.4rem; }
+      .directo p { color: var(--band-soft); }
+      .directo .canal {
+        font-family: var(--font-d); font-weight: 900; font-size: 1.35rem;
+        color: var(--gold); letter-spacing: .02em; margin: .4rem 0 1rem; overflow-wrap: anywhere;
+      }
+      .qr-bloque { margin: 1.6rem 0 0; padding-top: 1.4rem; border-top: 1px solid var(--band-2); }
+      .qr-bloque p.qr-texto {
+        color: var(--band-ink); font-family: var(--font-ui); font-weight: 700;
+        font-size: 1.05rem; line-height: 1.45; margin: 0 0 1rem;
+      }
+      .qr-bloque img {
+        width: min(16rem, 100%); height: auto; margin: 0 auto;
+        background: #fff; border-radius: 12px; padding: .6rem;
+      }
+      .qr-bloque .qr-enlace {
+        display: block; text-align: center; margin-top: .9rem;
+        font-family: var(--font-ui); font-weight: 700; font-size: .98rem;
+        color: var(--gold); overflow-wrap: anywhere;
+      }
+      .qr-bloque .qr-enlace:hover { color: var(--band-ink); }
+
+      footer {
+        background: var(--band); color: var(--band-soft);
+        padding: 2.2rem 0 6.5rem; font-size: 1rem;
+      }
+      @media (min-width: 48rem) { footer { padding-bottom: 2.2rem; } }
+      footer .f-brand { font-family: var(--font-d); font-weight: 900; text-transform: uppercase; color: var(--band-ink); letter-spacing: .04em; }
+      footer a { color: var(--gold); }
+
+      /* Biblioteca de podcast */
+      .pod-grid { display: grid; gap: 1.2rem; }
+      @media (min-width: 52rem) { .pod-grid { grid-template-columns: 7fr 5fr; align-items: start; } }
+      .pod-media {
+        background: var(--band); color: var(--band-ink);
+        border-radius: var(--radius); overflow: hidden;
+      }
+      .pod-media video { width: 100%; height: auto; display: block; background: #000; aspect-ratio: 16 / 9; }
+      .pod-media iframe.pod-yt { width: 100%; height: auto; display: block; background: #000; aspect-ratio: 16 / 9; border: 0; }
+      .flotante iframe.flot-yt { width: 100%; height: auto; display: block; background: #000; aspect-ratio: 16 / 9; border: 0; }
+      .flot-captura {
+        position: absolute; inset: 0; z-index: 1;
+        width: 100%; height: 100%; min-height: 0; padding: 0;
+        border: 0; background: transparent; cursor: pointer;
+      }
+      .pod-media .pod-cuerpo { padding: 1.3rem 1.5rem 1.5rem; }
+      .pod-media h3 { color: var(--band-ink); font-size: 1.4rem; }
+      .pod-media p { color: var(--band-soft); margin: 0; }
+      .pod-meta {
+        font-family: var(--font-ui); font-size: .85rem; font-weight: 700;
+        letter-spacing: .1em; text-transform: uppercase; color: var(--gold);
+        margin: 0 0 .5rem;
+      }
+      .pod-audio {
+        background: var(--surface); border: 1px solid var(--line);
+        border-radius: var(--radius); padding: 1.5rem;
+        display: grid; gap: .8rem; align-content: start;
+      }
+      .pod-audio .pod-meta { color: var(--accent); }
+      .pod-audio p { margin: 0; color: var(--ink-soft); }
+      .pod-audio audio { width: 100%; }
+      .pod-temas { list-style: none; margin: .4rem 0 0; padding: 1rem 0 0; border-top: 1px solid var(--line); display: grid; gap: .5rem; }
+      .pod-temas li { display: flex; gap: .6rem; align-items: baseline; font-size: 1rem; }
+      .pod-temas li::before { content: ""; width: .45rem; height: .45rem; background: var(--accent); flex: none; transform: translateY(-.08rem) rotate(45deg); }
+
+      /* Reproductor flotante: pequeño, recorre las esquinas y se queda hasta que lo tocan */
+      .flotante {
+        position: fixed; right: .85rem; bottom: 1rem; z-index: 60;
+        width: min(11.25rem, calc(100vw - 1.5rem));
+        background: var(--band); color: var(--band-ink);
+        border: 1px solid var(--band-2); border-top: 3px solid var(--gold);
+        border-radius: 10px; overflow: hidden;
+        box-shadow: 0 10px 26px rgba(0, 0, 0, .38);
+        opacity: 0; pointer-events: none;
+        transition: opacity .35s ease, left 2.6s ease-in-out, top 2.6s ease-in-out;
+        will-change: left, top;
+      }
+      .flotante.visible { opacity: 1; pointer-events: auto; animation: flot-bob 3.4s ease-in-out infinite alternate; }
+      @keyframes flot-bob { from { margin-top: 0; } to { margin-top: -6px; } }
+      .flotante[hidden] { display: none; }
+      .flotante .flot-media { position: relative; }
+      .flotante video { width: 100%; height: auto; display: block; aspect-ratio: 16 / 9; background: #000; cursor: pointer; }
+      .flot-play {
+        position: absolute; left: .45rem; bottom: .45rem; z-index: 1;
+        display: inline-flex; align-items: center; gap: .32rem;
+        background: rgba(13, 11, 7, .8); color: #f3ecda;
+        font-family: var(--font-ui); font-size: .68rem; font-weight: 700;
+        letter-spacing: .05em; text-transform: uppercase;
+        padding: .3rem .55rem; border-radius: 999px; pointer-events: none;
+      }
+      .flot-play svg { width: .58rem; height: .58rem; flex: none; }
+      .flotante .flot-cuerpo { padding: .55rem .7rem .65rem; }
+      .flotante .flot-tag {
+        font-family: var(--font-ui); font-size: .62rem; font-weight: 700;
+        letter-spacing: .13em; text-transform: uppercase; color: var(--gold);
+        margin: 0 0 .15rem;
+      }
+      .flotante h3 { font-size: .92rem; color: var(--band-ink); margin: 0 0 .15rem; line-height: 1.2; }
+      .flotante .flot-cuerpo p:last-child { font-size: .76rem; color: var(--band-soft); margin: 0; line-height: 1.4; }
+      .flot-visto {
+        margin-top: .55rem; width: 100%;
+        display: inline-flex; align-items: center; justify-content: center; gap: .35rem;
+        background: transparent; color: var(--gold);
+        border: 1.5px solid var(--gold); border-radius: 999px;
+        font-family: var(--font-ui); font-size: .72rem; font-weight: 700;
+        letter-spacing: .04em; padding: .42rem .6rem; min-height: 2.15rem;
+        cursor: pointer;
+      }
+      .flot-visto:hover { background: var(--gold); color: #1a1712; }
+      .interes .interes-meta { margin: 0 0 .7rem; font-size: 1rem; line-height: 1.5; color: var(--ink); }
+      .interes .interes-formal { margin: .85rem 0 0; padding-top: .7rem; border-top: 1px solid var(--line); font-size: .95rem; line-height: 1.55; color: var(--ink-soft); }
+      .interes .interes-formal strong { display: block; font-family: var(--font-ui); font-size: .76rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); margin-bottom: .25rem; }
+      .flot-cerrar {
+        position: absolute; top: .35rem; right: .35rem; z-index: 2;
+        width: 2.4rem; height: 2.4rem; min-height: 2.4rem; padding: 0;
+        border-radius: 50%; border: 1px solid rgba(255, 255, 255, .35);
+        background: rgba(13, 11, 7, .72); color: #f3ecda;
+        font-size: 1.15rem; line-height: 1; cursor: pointer;
+        display: flex; align-items: center; justify-content: center;
+      }
+      .flot-cerrar:hover { background: rgba(13, 11, 7, .92); }
+      @media (max-width: 48rem) { .flotante { bottom: 5.9rem; right: .75rem; } }
+
+      /* Barra fija móvil */
+      .cta-fija {
+        position: fixed; left: 0; right: 0; bottom: 0; z-index: 50;
+        background: var(--band); border-top: 3px solid var(--gold);
+        padding: .7rem 1rem calc(.7rem + env(safe-area-inset-bottom));
+        display: flex; align-items: center; gap: .8rem;
+      }
+      .cta-fija p { margin: 0; color: var(--band-ink); font-family: var(--font-ui); font-size: .85rem; font-weight: 700; line-height: 1.3; }
+      .cta-fija .btn { flex: 1 1 auto; justify-content: center; padding: .7rem .6rem; font-size: .92rem; min-height: 2.9rem; }
+      @media (max-width: 24rem) { .cta-fija p { display: none; } }
+      @media (min-width: 48rem) { .cta-fija { display: none; } }
+    </style>
+  </head>
+  <body>
+    <header class="topbar">
+      <div class="wrap topbar-in">
+        <a class="brand" href="#inicio">Polímatas<span>.</span></a>
+        <nav class="main" aria-label="Secciones">
+          <a href="#daniel">Daniel</a>
+          <a href="#proyectos">Proyectos</a>
+          <a href="#praxis">Praxis</a>
+          <a href="#publicaciones">Publicaciones</a>
+          <a href="#biblioteca">Biblioteca</a>
+          <a href="#podcast">Podcast</a>
+          <a class="nav-cta" href="#colaborar">Quiero colaborar</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ============ HERO ============ -->
+    <div class="hero" id="inicio">
+      <div class="wrap hero-in">
+        <p class="hero-kicker">Red de colaboradores · Movimiento social mundial</p>
+        <h1>Polímatas por la <span class="rojo">apropiación de la IA</span></h1>
+        <p class="hero-lede">Personas que cruzan la ciencia, el arte, la técnica y la acción colectiva. Nos organizamos para que la inteligencia artificial sea <strong>una herramienta del pueblo, no un privilegio de unos cuantos</strong>: aprendemos juntos, emprendemos proyectos reales y cambiamos el mundo en la práctica.</p>
+        <div class="hero-actions">
+          <a class="btn btn-tg" href="https://t.me/+SnHAzqXRZHIwZTAx" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.24.24-.45.45-.92.45l.33-4.7 8.5-7.7c.37-.33-.08-.51-.57-.18L7.6 13.9 3.1 12.5c-.98-.3-1-1 .2-1.45l17.6-6.8c.82-.3 1.53.2 1 .15z"/></svg>
+            Unirme al colectivo en Telegram
+          </a>
+          <a class="btn btn-ghost" href="#colaborar">Quiero colaborar</a>
+          <a class="btn btn-ghost" href="#publicaciones">Leer la publicación de la semana</a>
+        </div>
+        <p class="tg-nota" style="padding-bottom:1.2rem">Grupo privado del colectivo: entra con el botón o escanea el código QR en la sección de contacto.</p>
+      </div>
+      <img class="hero-img" src="assets/hero.webp" alt="Ilustración estilo cartel: un grupo diverso de personas contempla una esfera geométrica luminosa que representa la inteligencia artificial, rodeada de símbolos de la química, la astronomía, la música, el arte, la ingeniería y la lectura" width="1920" height="1280" />
+      <div class="wrap"><p class="hero-caption">Ciencia, arte, técnica y comunidad: las disciplinas se encuentran alrededor de una misma pregunta — ¿de quién es la inteligencia artificial?</p></div>
+    </div>
+
+    <main>
+      <!-- ============ IDEAS / MANIFIESTO ============ -->
+      <section id="ideas" aria-labelledby="ideas-t">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="sec-tag">Las ideas que nos mueven</p>
+            <h2 id="ideas-t">Poner las contradicciones en evidencia</h2>
+            <p>Este movimiento nace de una convicción: pensar con rigor y actuar en colectivo. Estas son las tesis que Daniel Hernández pone sobre la mesa y que discutimos en comunidad.</p>
+          </div>
+          <div class="tesis">
+            <article class="tesis-card">
+              <p class="vs">Ciencia, razón y humanismo <em>frente a</em> idealismo, religiosismo, politisismo e individualismo</p>
+              <p>Defendemos el conocimiento verificable, la razón y la dignidad humana como brújula. Frente a las creencias sin evidencia, la política como espectáculo y el «sálvese quien pueda», proponemos pensamiento crítico y cooperación.</p>
+            </article>
+            <article class="tesis-card">
+              <p class="vs">Las contradicciones del capitalismo, <em>a la vista de todos</em></p>
+              <p>Nunca hubo tanta capacidad de producir abundancia —y la inteligencia artificial la multiplica— y sin embargo persisten la escasez artificial, la precariedad y la concentración de la riqueza. Nombrar esa contradicción es el primer paso para superarla.</p>
+            </article>
+            <article class="tesis-card">
+              <p class="vs">El poder sin empatía: <em>el problema del 5&nbsp;%</em></p>
+              <p>Daniel sostiene una tesis incómoda que este espacio se propone discutir con datos: alrededor del 5&nbsp;% de la población mundial presenta rasgos psicopáticos o cuasi psicopáticos, y esa minoría sin empatía ocupa de forma desproporcionada los puestos donde se decide por todos. Visibilizarlo es parte de cambiarlo.</p>
+            </article>
+            <article class="tesis-card">
+              <p class="vs">La IA es de quien la usa: <em>apropiación social de la tecnología</em></p>
+              <p>La inteligencia artificial la entrenó la humanidad entera con su conocimiento acumulado. Por eso su beneficio debe ser colectivo: aprenderla, dominarla y ponerla al servicio de proyectos comunes, no dejarla en manos de unas pocas corporaciones.</p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PERFIL DANIEL ============ -->
+      <section id="daniel" aria-labelledby="daniel-t">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="sec-tag">El anfitrión</p>
+            <h2 id="daniel-t">Daniel Hernández</h2>
+            <p>Un polímata es alguien que se niega a vivir dentro de una sola disciplina. Daniel convoca esta red desde su propia trayectoria: la química, la academia, los movimientos sociales y ahora la inteligencia artificial.</p>
+          </div>
+          <div class="perfil">
+            <div class="perfil-card">
+              <div class="avatar" aria-hidden="true">DH</div>
+              <h3>Daniel Hernández</h3>
+              <p class="rol">Convocante de la red Polímatas</p>
+              <p>Busco amigos colaboradores y personas polímatas para emprender juntos proyectos científicos, culturales y recreativos, construir comunidades de aprendizaje y lanzar un movimiento mundial por la apropiación social de la inteligencia artificial.</p>
+              <ul class="credenciales">
+                <li>Químico de formación</li>
+                <li>Doctorado en estudios organizacionales</li>
+                <li>Experto en movimientos sociales</li>
+                <li>Excoordinador nacional del Movimiento por la Sustentabilidad y Humanismo Zeitgeist</li>
+                <li>Emprendedor inter y transdisciplinar</li>
+              </ul>
+            </div>
+            <div>
+              <h3>Qué busca</h3>
+              <p>Colaboradores para emprender, no espectadores. Personas con dos o más pasiones serias —ciencia y arte, tecnología y comunidad, oficio y pensamiento— que quieran convertir ideas en actuaciones reales: <strong>praxis</strong>, no solo conversación.</p>
+              <h3 style="margin-top:1.4rem">Sus intereses</h3>
+              <div class="chips">
+                <span class="chip">Inteligencia artificial</span>
+                <span class="chip">Startups</span>
+                <span class="chip">Movimientos sociales</span>
+                <span class="chip">Emprendimiento tecnológico inter y transdisciplinar</span>
+                <span class="chip">Comunidades de aprendizaje</span>
+                <span class="chip">Ciencia y razón</span>
+                <span class="chip">Humanismo</span>
+                <span class="chip">Trascender y cambiar el mundo</span>
+                <span class="chip nuevo">Bioconstrucción</span>
+                <span class="chip nuevo">Sociofísica</span>
+                <span class="chip nuevo">Economía del comportamiento</span>
+                <span class="chip nuevo">Psicología evolutiva</span>
+                <span class="chip nuevo">Sistemas complejos adaptativos en organizaciones</span>
+              </div>
+              <h3 style="margin-top:1.4rem">Su apuesta</h3>
+              <p>Crear un movimiento social de alcance mundial sobre la apropiación de la inteligencia artificial: que millones de personas aprendan a usarla, la discutan críticamente y la orienten al bien común. Y hacerlo desde comunidades de aprendizaje donde se estudia haciendo.</p>
+            </div>
+          </div>
+
+          <div class="intereses-detalle" aria-labelledby="intereses-detalle-t">
+            <h3 id="intereses-detalle-t">Intereses que está explorando: alternativas novedosas y disruptivas</h3>
+            <p>Cinco temas que Daniel quiere estudiar y trabajar con más gente, siempre pensando en ayudar.</p>
+            <div class="intereses-grid">
+              <article class="interes">
+                <p class="interes-num">Interés 01</p>
+                <h4>Bioconstrucción</h4>
+                <p class="interes-meta">Lo que se busca: que todas las familias puedan tener una casa digna, fresca y barata, hecha con lo que hay cerca y con sus propias manos.</p>
+                <ul>
+                  <li><span><strong>Autoconstrucción modular:</strong> que cada familia arme su casa poco a poco, por partes que encajan, a su ritmo y según su dinero, sin depender de que otros vengan a construirla. Los vecinos se ayudan entre sí y nadie se queda solo con la obra.</span></li>
+                  <li><span><strong>Construir con lo de aquí:</strong> usar tierra, madera, plantas y lo que sobra del campo para levantar casas y espacios del barrio, sin gastar de más ni traer todo de lejos.</span></li>
+                  <li><span><strong>Mejorar lo que ya hay:</strong> arreglar y cuidar entre todos las casas, los salones y los espacios comunes, para que duren más y la gente viva más cómoda y más sana.</span></li>
+                </ul>
+                <p class="interes-formal"><strong>Para quien le interesa el tema:</strong> materiales vivos como el micelio y el biocemento, que crecen en moldes o reparan solas las grietas del concreto.</p>
+              </article>
+              <article class="interes">
+                <p class="interes-num">Interés 02</p>
+                <h4>Sociofísica</h4>
+                <p class="interes-meta">Lo que se busca: entender cómo se mueve la gente, cómo se juntan las ideas y cómo un barrio puede cuidarse y decidir por sí mismo.</p>
+                <ul>
+                  <li><span><strong>Autogestión barrial:</strong> que el barrio se organice solo: que los vecinos se junten, hablen, decidan juntos y resuelvan sus problemas —el agua, la luz, la seguridad, los espacios de todos— sin esperar a que alguien de fuera venga a mandar.</span></li>
+                  <li><span><strong>Políticos que rindan cuentas:</strong> que quienes gobiernan respondan ante la gente mediante mecanismos claros: rendición de cuentas pública, asambleas barriales que decidan y mandatos revocables, para que si no cumplen lo acordado, la comunidad pueda quitarles el encargo.</span></li>
+                  <li><span><strong>Que las buenas ideas lleguen lejos:</strong> entender cómo una idea se pasa de persona en persona, como cuando un buen aviso corre por todo el barrio, para que lo que ayuda al movimiento lo conozca más gente y se sume.</span></li>
+                </ul>
+                <p class="interes-formal"><strong>Para quien le interesa el tema:</strong> el modelo de Ising aplicado a la opinión pública y el modelo de Schelling de segregación urbana, que muestran cómo decisiones individuales mínimas producen resultados colectivos enormes.</p>
+              </article>
+              <article class="interes">
+                <p class="interes-num">Interés 03</p>
+                <h4>Economía del comportamiento</h4>
+                <p class="interes-meta">Lo que se busca: desenmascarar al neoliberalismo como pseudociencia y demostrar con evidencia que el homo economicus no existe: el orden social se guía por sesgos cognitivos, no por un cálculo racional.</p>
+                <ul>
+                  <li><span><strong>La falsedad del homo economicus:</strong> la evidencia experimental es concluyente: ninguna persona decide como el calculador racional y egoísta que describe la economía neoliberal. Las decisiones reales responden a emociones, hábitos y sesgos cognitivos medibles.</span></li>
+                  <li><span><strong>El orden social se guía por sesgos cognitivos:</strong> el sesgo de confirmación, el efecto marco y la aversión a la pérdida estructuran el consumo, el voto y la vida colectiva. Quien conoce esos sesgos entiende cómo se ordena la sociedad y cómo se manipula a la gente.</span></li>
+                  <li><span><strong>Los sesgos que explotan a las familias:</strong> la publicidad y el crédito fácil usan esos mismos sesgos para endeudar y vender. La defensa es el conocimiento: el dinero de las familias se protege conociendo el mecanismo, no con ingenuidad.</span></li>
+                </ul>
+                <p class="interes-formal"><strong>Para quien le interesa el tema:</strong> Mario Bunge y su crítica de la pseudociencia aplicada a la economía neoliberal.</p>
+              </article>
+              <article class="interes">
+                <p class="interes-num">Interés 04</p>
+                <h4>Psicología evolutiva</h4>
+                <p class="interes-meta">Lo que se busca: entendernos mejor por dentro para vivir con menos angustia y tratarnos mejor entre todos.</p>
+                <ul>
+                  <li><span><strong>Vivir más tranquilos hoy:</strong> nuestro cuerpo y nuestra mente vienen de tiempos de escasez y de grupos chicos, y hoy nos toca lidiar con pantallas, prisas y comida de más. Se busca crear rutinas y espacios que nos devuelvan la calma, el buen sueño y las ganas de convivir.</span></li>
+                  <li><span><strong>Grupos donde todos se conocen:</strong> formar grupos no tan grandes, donde la gente se conoce por su nombre, se tiene confianza y se ayuda de verdad. Así el movimiento crece sin perder lo humano.</span></li>
+                  <li><span><strong>Confiar y ayudarnos:</strong> entender por qué ayudamos a quien nos ayuda y por qué confiamos en quien cumple su palabra, para cuidar esa confianza dentro del colectivo y en el barrio.</span></li>
+                </ul>
+                <p class="interes-formal"><strong>Para quien le interesa el tema:</strong> el número de Dunbar: el cerebro humano sostiene 150 relaciones estables, un límite comprobado que sirve para diseñar comunidades y equipos que no se rompan al crecer.</p>
+              </article>
+              <article class="interes">
+                <p class="interes-num">Interés 05</p>
+                <h4>Sistemas complejos adaptativos en organizaciones</h4>
+                <p class="interes-meta">Lo que se busca: investigar los procesos de organización sin mando centralizado —autogestión, cooperación en red y producción sin jefes— y sus aplicaciones en lo social, lo ambiental y el desarrollo sustentable.</p>
+                <ul>
+                  <li><span><strong>Autogestión:</strong> unidades de trabajo con capacidad de decisión sobre sus tareas, sus recursos y sus criterios de evaluación, sin dependencia de una cadena de mando jerárquica. El objeto de estudio es el mecanismo de decisión distribuida, no una organización en particular.</span></li>
+                  <li><span><strong>Cooperación en red:</strong> coordinación entre unidades autónomas mediante acuerdos explícitos, intercambio de información y objetivos compartidos, sin un centro único de control. Se investigan las condiciones bajo las cuales esa coordinación se mantiene estable a gran escala.</span></li>
+                  <li><span><strong>Producción sin jefes:</strong> creación de bienes, servicios y conocimiento mediante reglas acordadas, responsabilidades distribuidas y revisión abierta del trabajo realizado. La meta es documentar qué reglas producen resultados verificables y cuáles no.</span></li>
+                  <li><span><strong>Adaptación y aprendizaje:</strong> ajuste de la estructura y de los procedimientos a partir de los resultados obtenidos y de los cambios del entorno, con registro de errores y de correcciones. Un sistema adaptativo se define por esa capacidad de modificarse a sí mismo.</span></li>
+                  <li><span><strong>Aplicaciones sociales, ambientales y de desarrollo sustentable:</strong> traslado de estos procesos a salud comunitaria, vivienda, producción de alimentos, gestión del agua y proyectos productivos locales, con metas medibles de cobertura, costo, permanencia y reducción de impacto ambiental.</span></li>
+                </ul>
+                <p class="interes-formal"><strong>Para quien le interesa el tema:</strong> referencias breves — holacracia; Buurtzorg; Haier; Mondragón; Linux; Wikipedia.</p>
+              </article>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PROYECTOS ============ -->
+      <section id="proyectos" aria-labelledby="proyectos-t">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="sec-tag">Proyectos abiertos</p>
+            <h2 id="proyectos-t">Cinco frentes, una misma red</h2>
+            <p>Los proyectos se arman con quienes llegan. Elige el frente que te llame, únete al colectivo en Telegram o llena el formulario «Quiero colaborar»: tu propuesta llega por correo a Daniel.</p>
+          </div>
+          <div class="proyectos">
+            <article class="proy destacado">
+              <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10"/><path d="M2 12h20"/><path d="M12 2a15.3 15.3 0 0 1 4 10 15.3 15.3 0 0 1-4 10 15.3 15.3 0 0 1-4-10 15.3 15.3 0 0 1 4-10z"/></svg></div>
+              <h3>Movimiento mundial por la apropiación de la IA</h3>
+              <p>El proyecto central: un movimiento social global para que la inteligencia artificial se aprenda, se discuta y se use colectivamente. Talleres abiertos, materiales en lenguaje claro, nodos locales que se replican en cada ciudad y una conversación mundial sobre quién decide el rumbo de esta tecnología.</p>
+              <p class="sumate"><a class="frente-link" href="#colaborar" data-tema="el movimiento mundial por la apropiación de la IA">Sumarme a este frente →</a></p>
+            </article>
+            <article class="proy">
+              <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 2v6L4.5 18a2.4 2.4 0 0 0 2.1 3.5h10.8A2.4 2.4 0 0 0 19.5 18L14 8V2"/><path d="M8.5 2h7"/><path d="M7.5 15h9"/></svg></div>
+              <h3>Proyectos científicos</h3>
+              <p>Investigación y divulgación con método: experimentos, ciencia ciudadana, clubes de lectura científica y aplicaciones de la IA a problemas reales de nuestras comunidades.</p>
+              <p class="sumate"><a class="frente-link" href="#colaborar" data-tema="un proyecto científico">Sumarme a este frente →</a></p>
+            </article>
+            <article class="proy">
+              <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="3.2"/><path d="M12 2.5v3M12 18.5v3M2.5 12h3M18.5 12h3M5 5l2.1 2.1M16.9 16.9 19 19M19 5l-2.1 2.1M7.1 16.9 5 19"/></svg></div>
+              <h3>Proyectos culturales</h3>
+              <p>Arte, historia, filosofía y creación colectiva: publicaciones, encuentros, producción audiovisual y puentes entre el pensamiento crítico y la cultura popular.</p>
+              <p class="sumate"><a class="frente-link" href="#colaborar" data-tema="un proyecto cultural">Sumarme a este frente →</a></p>
+            </article>
+            <article class="proy">
+              <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 16.5c-1.5 1.3-2 5-2 5s3.7-.5 5-2c.7-.8.7-2-.1-2.8-.8-.9-2.1-.9-2.9-.2z"/><path d="M12 15l-3-3a22 22 0 0 1 2-4A12.7 12.7 0 0 1 22 2c0 2.7-.9 7.5-6 11a22.4 22.4 0 0 1-4 2z"/><path d="M9 12 4.5 10.5C6 6 9.5 3.5 14 3"/><path d="M12 15l-1.5 6.5C15 20 18.5 16.5 19.5 12"/></svg></div>
+              <h3>Proyectos recreativos</h3>
+              <p>Porque la colaboración también se goza: salidas, juegos de estrategia, astronomía recreativa, clubes de invención y encuentros donde las amistades polímatas se hacen reales.</p>
+              <p class="sumate"><a class="frente-link" href="#colaborar" data-tema="un proyecto recreativo">Sumarme a este frente →</a></p>
+            </article>
+            <article class="proy">
+              <div class="icono"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></div>
+              <h3>Startups</h3>
+              <p>Emprendimiento tecnológico inter y transdisciplinar con mirada de largo alcance: convertir el conocimiento cruzado en empresas nuevas viables que sostengan a la red y a sus proyectos.</p>
+              <p class="sumate"><a class="frente-link" href="#colaborar" data-tema="Startups">Sumarme a este frente →</a></p>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PRAXIS ============ -->
+      <section id="praxis" aria-labelledby="praxis-t">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="sec-tag">Comunidades de aprendizaje</p>
+            <h2 id="praxis-t">Aprender haciendo: praxis</h2>
+            <p>No somos un foro más. Una comunidad de aprendizaje se reúne, estudia un tema cruzando disciplinas y sale con una actuación real: un taller, un prototipo, una publicación, una acción pública.</p>
+          </div>
+          <div class="pasos">
+            <div class="paso">
+              <span class="num">1</span>
+              <h3>Te sumas</h3>
+              <p>Te unes al colectivo en Telegram o llenas el formulario «Quiero colaborar», cuentas tus disciplinas y qué quieres construir: tu propuesta llega por correo a Daniel.</p>
+            </div>
+            <div class="paso">
+              <span class="num">2</span>
+              <h3>Aprenden en círculo</h3>
+              <p>Te integras a un círculo de aprendizaje donde cada quien enseña lo que sabe: la química se cruza con el arte, la IA con la historia, el oficio con la teoría.</p>
+            </div>
+            <div class="paso">
+              <span class="num">3</span>
+              <h3>Actúan en el mundo</h3>
+              <p>El círculo cierra cada ciclo con praxis: algo concreto y público que deja el mundo un poco distinto de como lo encontraron.</p>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ PUBLICACIONES ============ -->
+      <section id="publicaciones" aria-labelledby="pub-t">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="sec-tag">Ideas y publicaciones</p>
+            <h2 id="pub-t">El polímata de la semana</h2>
+            <p>Cada semana, una nueva publicación sobre las grandes mentes polímatas de la historia y lo que su ejemplo le dice a nuestro movimiento. La destacada cambia sola cada lunes; el archivo queda para leer y compartir.</p>
+          </div>
+
+          <article class="pub-semana" aria-live="polite">
+            <div class="pub-banner">
+              <span>Publicación de la semana</span>
+              <span id="pub-rango">—</span>
+            </div>
+            <div class="pub-body">
+              <h3 id="pub-titulo">—</h3>
+              <p class="pub-meta" id="pub-meta">—</p>
+              <div id="pub-cuerpo"></div>
+              <p class="idea" id="pub-idea"></p>
+            </div>
+          </article>
+
+          <div class="archivo">
+            <h3>Archivo de publicaciones</h3>
+            <ul class="archivo-lista" id="archivo-lista"></ul>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BIBLIOTECA CRÍTICA ============ -->
+      <section id="biblioteca" aria-labelledby="bib-t">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="sec-tag">El arsenal teórico del movimiento</p>
+            <h2 id="bib-t">Biblioteca crítica</h2>
+            <p>Mil conceptos para pensar sin ilusiones: cada uno desmonta lo que la ley o el mercado dicen que pasa y lo confronta con lo que ocurre en la práctica. Es el repertorio que respalda las tesis de esta página y el material de estudio de nuestras comunidades de aprendizaje.</p>
+          </div>
+
+          <div class="bib-intro">
+            <p class="bib-frase">Los conceptos que aquí se reúnen se caracterizan por desmantelar una ilusión jurídica o económica formal —lo que la ley o el mercado dicen que pasa— frente a una realidad material de poder: lo que ocurre en la práctica.</p>
+            <p>La distinción entre libertad de contratar (decidir si firmas o no) y libertad contractual (negociar las cláusulas), así como el tecnofeudalismo —la idea de Yanis Varoufakis de que el capitalismo murió y hoy pagamos «rentas» digitales a señores feudales tecnológicos como Amazon o Google—, exponen cómo la igualdad teórica oculta relaciones de subordinación. En esa misma línea crítica, la biblioteca reúne conceptos profundos de la filosofía, el derecho y la economía que superaron contradicciones aparentes.</p>
+            <p>Para el movimiento polímata, esta biblioteca no es erudición de museo: es una caja de herramientas. La polimatía cruza estos conceptos entre disciplinas —del derecho a la tecnología, de la economía a la cultura— para analizar problemas reales y actuar sobre ellos, igual que la apropiación social de la IA cruza el saber acumulado de la humanidad con la práctica colectiva.</p>
+          </div>
+
+          <div class="bib-cifras" aria-label="Contenido de la biblioteca">
+            <span class="bib-cifra"><strong>1,000</strong> conceptos críticos</span>
+            <span class="bib-cifra"><strong>31</strong> bloques temáticos</span>
+            <span class="bib-cifra"><strong>5</strong> grandes áreas: derecho y política · economía y trabajo · filosofía · sociedad · cultura y tecnología</span>
+          </div>
+
+          <div class="bib-partida">
+            <h3>Punto de partida: nueve conceptos para entrar</h3>
+            <p>Antes del catálogo completo, la introducción del documento desarrolla nueve conceptos en tres áreas. Son la puerta de entrada a toda la biblioteca.</p>
+            <div class="bib-areas">
+              <div class="bib-area">
+                <h4>En el derecho y la política</h4>
+                <article>
+                  <h5>Constitucionalismo formal vs. Constitución material</h5>
+                  <p class="autor">Ferdinand Lassalle / Carl Schmitt</p>
+                  <p>La ley suprema puede garantizar igualdad ante la ley y derechos sociales en el papel, pero los «factores reales de poder» —ejércitos, bancos, medios, élites— dictan quién manda realmente.</p>
+                </article>
+                <article>
+                  <h5>Igualdad formal vs. Igualdad sustantiva</h5>
+                  <p class="autor">Anatole France / Luigi Ferrajoli</p>
+                  <p>La contradicción de afirmar que «todos son iguales ante la ley» cuando las condiciones materiales de partida son radicalmente desiguales. Como decía Anatole France, la ley prohíbe con majestuosa igualdad tanto a ricos como a pobres dormir bajo los puentes o robar pan.</p>
+                </article>
+                <article>
+                  <h5>Estado de excepción</h5>
+                  <p class="autor">Giorgio Agamben</p>
+                  <p>Demuestra cómo las democracias modernas utilizan la «emergencia» o la «seguridad» para suspender las propias leyes que dicen defender, convirtiendo la excepción en la regla permanente.</p>
+                </article>
+              </div>
+              <div class="bib-area">
+                <h4>En la economía y el trabajo</h4>
+                <article>
+                  <h5>Trabajo productivo vs. Trabajo reproductivo</h5>
+                  <p class="autor">Silvia Federici / Feminismo marxista</p>
+                  <p>El sistema económico celebra el trabajo asalariado como el único generador de valor, ocultando que este depende totalmente del trabajo doméstico y de cuidados no remunerado que sostiene la vida diaria del trabajador.</p>
+                </article>
+                <article>
+                  <h5>Fetichismo de la mercancía</h5>
+                  <p class="autor">Karl Marx</p>
+                  <p>La ilusión de que los objetos tienen valor por sí mismos o por leyes naturales del mercado, borrando de nuestra vista las relaciones sociales, la explotación y el tiempo humano invertido para producirlos.</p>
+                </article>
+                <article>
+                  <h5>Acumulación por desposesión</h5>
+                  <p class="autor">David Harvey</p>
+                  <p>Critica la idea de que el capitalismo solo crece innovando o produciendo; señala que sigue sobreviviendo mediante el saqueo moderno, como la privatización del agua, la gentrificación o el robo de datos personales.</p>
+                </article>
+              </div>
+              <div class="bib-area">
+                <h4>En la filosofía y la cultura</h4>
+                <article>
+                  <h5>Biopolítica y Necropolítica</h5>
+                  <p class="autor">Michel Foucault / Achille Mbembe</p>
+                  <p>Superan la idea clásica del poder como mera represión policial. La biopolítica muestra cómo el poder gestiona y controla la vida misma —salud, natalidad, cuerpos—, mientras que la necropolítica expone cómo los Estados y mercados deciden qué poblaciones son desechables y pueden ser dejadas morir.</p>
+                </article>
+                <article>
+                  <h5>Sociedad del cansancio y autoexplotación</h5>
+                  <p class="autor">Byung-Chul Han</p>
+                  <p>Rompe con la dialéctica clásica entre «amo y esclavo». En la era neoliberal, ya no hace falta un jefe que te oprima desde fuera; el sujeto se convierte en «empresario de sí mismo» y se explota voluntariamente bajo la ilusión de ser libre.</p>
+                </article>
+                <article>
+                  <h5>Violencia simbólica</h5>
+                  <p class="autor">Pierre Bourdieu</p>
+                  <p>Explica cómo las personas dominadas aceptan como «naturales», «justas» o «de buen gusto» las mismas reglas culturales y educativas que las mantienen en una posición inferior, sin necesidad de fuerza física.</p>
+                </article>
+              </div>
+            </div>
+          </div>
+
+          <h3 style="font-size:1.35rem; margin-bottom:.4rem">El catálogo completo: busca y navega por bloques</h3>
+          <p style="color:var(--ink-soft); margin:0 0 1.2rem; max-width:44rem">Cada concepto trae su autor y un ejemplo o parábola sencilla. Busca por palabra, concepto o autor —por ejemplo «Marx», «poder» o «algoritmo»— o salta directo a un bloque temático.</p>
+
+          <div class="bib-controles">
+            <div class="campo">
+              <label for="bib-buscar">Buscar en la biblioteca</label>
+              <input id="bib-buscar" type="search" placeholder="Concepto, autor o palabra del ejemplo…" autocomplete="off" />
+            </div>
+            <div class="campo">
+              <label for="bib-bloque">Bloque temático</label>
+              <select id="bib-bloque"></select>
+            </div>
+          </div>
+
+          <p class="bib-estado" id="bib-estado" role="status"></p>
+          <div id="bib-resultados"></div>
+          <div class="bib-mas">
+            <button class="btn btn-correo" type="button" id="bib-mas-btn" hidden>Mostrar más conceptos</button>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ BIBLIOTECA DE PODCAST ============ -->
+      <section id="podcast" aria-labelledby="pod-t">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="sec-tag">Para ver y escuchar</p>
+            <h2 id="pod-t">Biblioteca de podcast</h2>
+            <p>Producciones audiovisuales del colectivo para estudiar, discutir y compartir. Aquí quedan fijos el video y su narración: reprodúcelos cuando quieras, las veces que quieras.</p>
+          </div>
+          <div class="pod-grid">
+            <article class="pod-media">
+              <video id="pod-video" controls preload="none" poster="assets/discursos-de-poder-poster.jpg" playsinline>
+                <source src="assets/discursos-de-poder.mp4" type="video/mp4" />
+                Tu navegador no puede reproducir este video. <a href="assets/discursos-de-poder.mp4">Descárgalo aquí</a>.
+              </video>
+              <div class="pod-cuerpo">
+                <p class="pod-meta" id="pod-etiqueta">Video · 8 min 28 s</p>
+                <h3 id="pod-titulo">Discursos de Poder</h3>
+                <p id="pod-descripcion">Cinco ideas que sostienen la desigualdad y se repiten todos los días como si fueran sentido común: la ilusión meritocrática, la desconexión material, las patologías del poder, el punitivismo y la aporofobia, y la reconstrucción de la empatía. Video elaborado con NotebookLM.</p>
+              </div>
+            </article>
+            <article class="pod-audio">
+              <p class="pod-meta">Audio · Narración · 3 min 38 s</p>
+              <h3>Discursos de Poder: la narración</h3>
+              <p>La versión narrada con voz de hombre: los mismos cinco discursos contados como hechos, con los nombres que los pensaron —Bourdieu, Byung-Chul Han, David Harvey, Veblen, Zuboff, Edward Said y Noam Chomsky— dentro de cada idea.</p>
+              <audio controls preload="metadata" id="pod-audio-el">
+                <source src="assets/narracion-discursos-de-poder.mp3" type="audio/mpeg" id="pod-audio-src" />
+                Tu navegador no puede reproducir este audio. <a href="assets/narracion-discursos-de-poder.mp3">Descárgalo aquí</a>.
+              </audio>
+              <ul class="pod-temas">
+                <li>La ilusión meritocrática: «El pobre es pobre porque quiere»</li>
+                <li>La desconexión material: el impuesto mental de la pobreza</li>
+                <li>Las patologías del poder: la inversión de la realidad</li>
+                <li>Punitivismo y aporofobia: criminalizar a los vulnerables</li>
+                <li>Reconstruyendo la empatía: romper el privilegio</li>
+              </ul>
+            </article>
+          </div>
+        </div>
+      </section>
+
+      <!-- ============ COLABORAR ============ -->
+      <section id="colaborar" aria-labelledby="col-t">
+        <div class="wrap">
+          <div class="sec-head">
+            <p class="sec-tag">Cómo colaborar</p>
+            <h2 id="col-t">Quiero colaborar</h2>
+            <p>Dos vías para sumarte: únete al colectivo en Telegram o llena el formulario y tu propuesta se abre en tu correo, ya escrita y dirigida al anfitrión, lista para enviar.</p>
+          </div>
+          <div class="colaborar-grid">
+            <div class="directo">
+              <h3>El colectivo en Telegram</h3>
+              <p>El grupo es la comunidad: ahí se conocen los interesados, se proponen proyectos y se organizan las comunidades de aprendizaje. Tu número de teléfono no queda visible para el resto como en otros servicios.</p>
+              <p class="canal">https://t.me/+SnHAzqXRZHIwZTAx</p>
+              <a class="btn btn-tg" href="https://t.me/+SnHAzqXRZHIwZTAx" target="_blank" rel="noopener">
+                <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M21.9 4.4 19 19.3c-.2 1-.8 1.2-1.6.8l-4.5-3.3-2.2 2.1c-.24.24-.45.45-.92.45l.33-4.7 8.5-7.7c.37-.33-.08-.51-.57-.18L7.6 13.9 3.1 12.5c-.98-.3-1-1 .2-1.45l17.6-6.8c.82-.3 1.53.2 1 .15z"/></svg>
+                Unirme al colectivo en Telegram
+              </a>
+              <div class="qr-bloque">
+                <p class="qr-texto">Escanea el código para unirte al colectivo en Telegram</p>
+                <img src="assets/qr-telegram.jpg" alt="Código QR del grupo privado del colectivo Polímatas en Telegram" width="786" height="786" loading="lazy" />
+                <a class="qr-enlace" href="https://t.me/+SnHAzqXRZHIwZTAx" target="_blank" rel="noopener">https://t.me/+SnHAzqXRZHIwZTAx</a>
+              </div>
+            </div>
+            <form class="compilador" id="form-colaborar" novalidate>
+              <div class="campo">
+                <label for="f-nombre">Nombre</label>
+                <input id="f-nombre" name="nombre" type="text" autocomplete="name" placeholder="¿Cómo te llamas?" required />
+              </div>
+              <div class="campo">
+                <label for="f-areas">Disciplinas o saberes</label>
+                <input id="f-areas" name="areas" type="text" placeholder="Ej.: biología y música, programación y filosofía…" required />
+              </div>
+              <div class="campo">
+                <label for="f-frente">Frente de proyecto que te interesa</label>
+                <select id="f-frente" name="frente">
+                  <option value="el movimiento mundial por la apropiación de la IA">Movimiento mundial por la apropiación de la IA</option>
+                  <option value="un proyecto científico">Proyectos científicos</option>
+                  <option value="un proyecto cultural">Proyectos culturales</option>
+                  <option value="un proyecto recreativo">Proyectos recreativos</option>
+                  <option value="una comunidad de aprendizaje y praxis">Comunidades de aprendizaje y praxis</option>
+                  <option value="Startups">Startups</option>
+                  <option value="una idea nueva">Tengo una idea nueva</option>
+                </select>
+              </div>
+              <div class="campo">
+                <label for="f-propuesta">Propuesta breve</label>
+                <textarea id="f-propuesta" name="propuesta" placeholder="Cuéntale a Daniel qué te gustaría hacer, aprender o construir con la red…" required></textarea>
+              </div>
+              <button class="btn btn-correo" type="submit" style="justify-content:center">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="m22 7-10 6L2 7"/></svg>
+                Enviar por correo
+              </button>
+              <p class="form-nota">Al enviar se abre tu aplicación de correo con el mensaje ya escrito para el anfitrión; tú decides enviarlo. Nada se guarda en esta página.</p>
+              <p class="form-aviso" id="form-aviso" role="status"></p>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p class="f-brand">Polímatas · Movimiento por la apropiación de la IA</p>
+        <p>Convoca Daniel Hernández — químico, doctor en estudios organizacionales, experto en movimientos sociales. Contacto: <a href="https://t.me/+SnHAzqXRZHIwZTAx" target="_blank" rel="noopener">colectivo en Telegram</a> o el <a href="#colaborar">formulario «Quiero colaborar»</a>.</p>
+        <p>Ciencia, razón y humanismo. Aprender juntos, actuar en el mundo.</p>
+      </div>
+    </footer>
+
+    <div class="cta-fija" aria-hidden="false">
+      <p>¿Eres polímata?<br />Súmate a la red.</p>
+      <a class="btn btn-tg" href="https://t.me/+SnHAzqXRZHIwZTAx" target="_blank" rel="noopener">Telegram</a>
+      <a class="btn btn-correo" href="#colaborar">Quiero colaborar</a>
+    </div>
+
+    <aside class="flotante" id="flotante" hidden aria-label="Video destacado: Discursos de Poder">
+      <div class="flot-media">
+        <button class="flot-cerrar" id="flot-cerrar" type="button" aria-label="Cerrar el reproductor flotante">×</button>
+        <video id="flot-video" muted loop playsinline preload="metadata" poster="assets/discursos-de-poder-poster.jpg" aria-label="Vista previa en silencio del video Discursos de Poder. Tócala para verlo completo, con sonido, en la biblioteca de podcast.">
+          <source src="assets/discursos-de-poder.mp4" type="video/mp4" />
+        </video>
+        <span class="flot-play" aria-hidden="true"><svg viewBox="0 0 12 12" fill="currentColor" aria-hidden="true"><path d="M2 1.2v9.6c0 .8.9 1.3 1.6.9l7.4-4.8c.6-.4.6-1.4 0-1.8L3.6.3C2.9-.1 2 .4 2 1.2z"/></svg>Ver video</span>
+      </div>
+      <div class="flot-cuerpo">
+        <p class="flot-tag" id="flot-etiqueta">Nuevo en el podcast</p>
+        <h3 id="flot-titulo">Discursos de Poder</h3>
+        <p id="flot-descripcion">Cinco ideas que sostienen la desigualdad. Toca el video para verlo completo, con sonido.</p>
+        <button class="flot-visto" id="flot-visto" type="button">Ya lo vi</button>
+      </div>
+    </aside>
+
+    <script src="assets/biblioteca-data.js"></script>
+    <script>
+      /* ============ Contacto: Telegram + formulario por correo ============ */
+      var CORREO_ANFITRION = "jersainph@gmail.com";
+      /* Los enlaces de cada frente preseleccionan ese frente en el formulario */
+      document.querySelectorAll("a.frente-link").forEach(function (a) {
+        a.addEventListener("click", function () {
+          var tema = a.getAttribute("data-tema");
+          if (!tema) return;
+          var sel = document.getElementById("f-frente");
+          for (var i = 0; i < sel.options.length; i++) {
+            if (sel.options[i].value === tema) { sel.selectedIndex = i; break; }
+          }
+        });
+      });
+
+      var form = document.getElementById("form-colaborar");
+      form.addEventListener("submit", function (ev) {
+        ev.preventDefault();
+        var nombre = document.getElementById("f-nombre").value.trim();
+        var areas = document.getElementById("f-areas").value.trim();
+        var frente = document.getElementById("f-frente").value;
+        var propuesta = document.getElementById("f-propuesta").value.trim();
+        var aviso = document.getElementById("form-aviso");
+        if (!nombre || !areas || !propuesta) {
+          aviso.textContent = "Completa tu nombre, tus disciplinas o saberes y tu propuesta breve para poder enviar el correo.";
+          aviso.classList.add("visible");
+          return;
+        }
+        aviso.classList.remove("visible");
+        var asunto = "Quiero colaborar — Polímatas (" + nombre + ")";
+        var lineas = ["Hola Daniel, encontré la página Polímatas y quiero colaborar.", ""];
+        lineas.push("Nombre: " + nombre);
+        lineas.push("Disciplinas o saberes: " + areas);
+        lineas.push("Frente de proyecto que me interesa: " + frente + ".");
+        lineas.push("Propuesta breve: " + propuesta);
+        var href = "mailto:" + CORREO_ANFITRION + "?subject=" + encodeURIComponent(asunto) + "&body=" + encodeURIComponent(lineas.join("\n"));
+        window.location.href = href;
+        aviso.textContent = "Se abrió tu correo con el mensaje ya escrito para el anfitrión. Solo falta que lo envíes desde ahí. Si no se abrió, únete al colectivo en Telegram.";
+        aviso.classList.add("visible");
+      });
+
+      /* ============ Publicación semanal rotativa ============ */
+      var PUBLICACIONES = [
+        {
+          nombre: "Leonardo da Vinci",
+          datos: "1452–1519 · Italia · Pintura, anatomía, ingeniería, óptica, botánica, música",
+          titulo: "Leonardo da Vinci: la curiosidad como método",
+          cuerpo: [
+            "Pintó la Mona Lisa y La última cena, pero en sus cuadernos hay también máquinas voladoras, estudios de anatomía humana, mapas de ríos y diseños de ciudades. Leonardo no separaba el arte de la ciencia: dibujar un músculo era una forma de entenderlo, y entenderlo era una forma de dibujarlo mejor.",
+            "Su secreto no fue un talento sobrenatural, sino un hábito: preguntarlo todo y anotarlo todo. Sus cuadernos —miles de páginas escritas al revés, frente a un espejo— son el diario de una mente que se negaba a aceptar que un tema «no era lo suyo»."
+          ],
+          idea: "Para nuestro movimiento: la IA es el cuaderno de Leonardo de esta época. Quien la usa para cruzar disciplinas —dibujar, calcular, escribir, construir— multiplica su curiosidad en vez de delegarla."
+        },
+        {
+          nombre: "Sor Juana Inés de la Cruz",
+          datos: "1648–1695 · Nueva España (México) · Poesía, filosofía, teología, música, astronomía",
+          titulo: "Sor Juana: defender el derecho a saberlo todo",
+          cuerpo: [
+            "Desde un convento de la Ciudad de México, Sor Juana escribió poesía, teatro, filosofía y tratados de música, y reunió una de las bibliotecas más grandes de su tiempo en América. Cuando las autoridades le exigieron abandonar el estudio, respondió con la Respuesta a Sor Filotea, una defensa luminosa del derecho de las mujeres —y de cualquier persona— a pensar.",
+            "Su Primero sueño es un poema sobre el alma que intenta abarcar todo el conocimiento en una noche: la ambición polímata convertida en literatura, tres siglos antes de internet."
+          ],
+          idea: "Para nuestro movimiento: apropiarse de la IA es también defender el derecho a saber. El conocimiento encerrado —en un convento, en una corporación o tras un muro de pago— es conocimiento negado."
+        },
+        {
+          nombre: "Hildegarda de Bingen",
+          datos: "1098–1179 · Sacro Imperio (Alemania) · Medicina natural, música, teología, botánica, cosmología",
+          titulo: "Hildegarda de Bingen: la abadesa que lo estudió todo",
+          cuerpo: [
+            "En pleno siglo XII, Hildegarda compuso más de setenta obras musicales que aún se interpretan, escribió tratados de medicina y de historia natural —Physica y Causae et Curae— donde clasificó plantas, animales y remedios, y se carteó con papas y emperadores aconsejándoles sobre política.",
+            "Fundó dos monasterios y predicó en público en una época en que las mujeres no podían enseñar. Su obra une lo que hoy separamos: el cuerpo, la naturaleza, el arte y el espíritu, observados con la misma atención."
+          ],
+          idea: "Para nuestro movimiento: ninguna disciplina es territorio prohibido. Hildegarda lo demostró hace novecientos años; hoy, con la IA como herramienta, la excusa de «eso no es mi área» ya no se sostiene."
+        },
+        {
+          nombre: "Alexander von Humboldt",
+          datos: "1769–1859 · Prusia · Geografía, botánica, geología, astronomía, política",
+          titulo: "Humboldt: el hombre que vio la naturaleza como una red",
+          cuerpo: [
+            "Humboldt recorrió América durante cinco años midiendo todo: la altura de las montañas, la temperatura de las corrientes marinas, la distribución de las plantas por pisos de altitud. De ese viaje salió una idea revolucionaria: la naturaleza es una red donde todo se conecta con todo.",
+            "También documentó la desigualdad y la esclavitud en las colonias, y su Ensayo político sobre el reino de la Nueva España sigue siendo una fuente clave para entender México. Ciencia y denuncia social en la misma mochila."
+          ],
+          idea: "Para nuestro movimiento: pensar en redes es pensar como polímata. La IA, bien usada, es un instrumento para ver conexiones —entre disciplinas, entre comunidades, entre problemas que parecían separados."
+        },
+        {
+          nombre: "Ibn Sina (Avicena)",
+          datos: "980–1037 · Persia · Medicina, filosofía, astronomía, matemáticas, poesía",
+          titulo: "Ibn Sina: el Canon que curó a dos continentes",
+          cuerpo: [
+            "Su Canon de la medicina fue el texto médico de referencia en Europa y Asia durante seis siglos. Pero Ibn Sina escribió además sobre lógica, física, astronomía, música y metafísica: su obra completa suma más de doscientos tratados.",
+            "Contaba que a los 18 años ya había leído toda la biblioteca de Bujará, y que cuando un problema filosófico lo vencía, lo resolvía durmiendo sobre él: se levantaba y escribía la respuesta. Disciplina feroz y confianza en la propia mente."
+          ],
+          idea: "Para nuestro movimiento: un solo libro bien hecho puede servir a la humanidad por siglos. Imaginemos lo que una red de polímatas con IA puede producir si trabaja con esa misma ambición de largo plazo."
+        },
+        {
+          nombre: "Omar Khayyam",
+          datos: "1048–1131 · Persia · Matemáticas, astronomía, poesía, filosofía",
+          titulo: "Omar Khayyam: ecuaciones de día, poemas de noche",
+          cuerpo: [
+            "Khayyam resolvió ecuaciones cúbicas con geometría —un avance que Europa tardaría siglos en igualar— y dirigió la reforma del calendario persa, tan preciso que su error es menor que el del calendario que usamos hoy. Con ese mismo cerebro escribió los Rubaiyat, los cuartetos sobre el vino, el tiempo y la brevedad de la vida que lo hicieron inmortal como poeta.",
+            "Para él no había contradicción: medir el cielo con exactitud y preguntarse por el sentido de estar bajo ese cielo eran el mismo gesto."
+          ],
+          idea: "Para nuestro movimiento: rigor y poesía no se estorban, se completan. Una red polímata que solo calcula se seca; una que solo sueña se dispersa. Necesitamos ambas."
+        },
+        {
+          nombre: "Benjamin Franklin",
+          datos: "1706–1790 · Estados Unidos · Imprenta, física, invención, diplomacia, escritura",
+          titulo: "Franklin: el impresor que domesticó el rayo",
+          cuerpo: [
+            "Franklin fue impresor, editor de periódicos y autor de almanaques; fundó bibliotecas públicas y una universidad; experimentó con la electricidad hasta formular el principio de conservación de la carga e inventó el pararrayos; y entre experimento y experimento, ayudó a fundar un país como diplomático y firmante de su independencia.",
+            "Su método era social: fundó un club de discusión, la Junto, donde artesanos y comerciantes se reunían a debatir y a prestarse libros. Aprendía en comunidad y devolvía a la comunidad lo aprendido."
+          ],
+          idea: "Para nuestro movimiento: Franklin es el patrón de las comunidades de aprendizaje. Un círculo que se reúne, discute, experimenta y publica: eso, exactamente, es lo que estamos construyendo."
+        },
+        {
+          nombre: "Hypatia de Alejandría",
+          datos: "c. 360–415 · Alejandría (Egipto) · Matemáticas, astronomía, filosofía",
+          titulo: "Hypatia: enseñar en voz alta en tiempos oscuros",
+          cuerpo: [
+            "Hypatia dirigió la escuela neoplatónica de Alejandría, enseñó matemáticas y astronomía, editó y comentó los textos de Euclides, Diofanto y las tablas astronómicas de Ptolomeo, y construyó instrumentos como el astrolabio y el hidrómetro. A sus clases acudían estudiantes de todo el Mediterráneo.",
+            "Fue asesinada por una turba en medio de las luchas de poder de su ciudad, y su muerte se convirtió en símbolo de lo que ocurre cuando el fanatismo y la política se imponen sobre la razón."
+          ],
+          idea: "Para nuestro movimiento: la historia de Hypatia es una advertencia vigente. Defender la ciencia, la razón y el humanismo frente al fanatismo no es un lujo académico: es una tarea histórica."
+        }
+      ];
+
+      var MESES = ["enero","febrero","marzo","abril","mayo","junio","julio","agosto","septiembre","octubre","noviembre","diciembre"];
+      function lunesDeEstaSemana(fecha) {
+        var d = new Date(fecha.getFullYear(), fecha.getMonth(), fecha.getDate());
+        var dia = (d.getDay() + 6) % 7; /* 0 = lunes */
+        d.setDate(d.getDate() - dia);
+        return d;
+      }
+      function fmtFecha(d) { return d.getDate() + " de " + MESES[d.getMonth()]; }
+      var hoy = new Date();
+      var lunes = lunesDeEstaSemana(hoy);
+      var domingo = new Date(lunes); domingo.setDate(domingo.getDate() + 6);
+      var semanasDesdeEpoca = Math.floor(lunes.getTime() / (7 * 24 * 60 * 60 * 1000));
+      var idxSemana = ((semanasDesdeEpoca % PUBLICACIONES.length) + PUBLICACIONES.length) % PUBLICACIONES.length;
+
+      var mostrando = idxSemana;
+      function mostrarPublicacion(i) {
+        mostrando = i;
+        var p = PUBLICACIONES[i];
+        document.getElementById("pub-titulo").textContent = p.titulo;
+        document.getElementById("pub-meta").textContent = p.datos;
+        var cuerpo = document.getElementById("pub-cuerpo");
+        cuerpo.innerHTML = "";
+        p.cuerpo.forEach(function (par) {
+          var el = document.createElement("p");
+          el.textContent = par;
+          cuerpo.appendChild(el);
+        });
+        document.getElementById("pub-idea").textContent = p.idea;
+        document.querySelectorAll("#archivo-lista button").forEach(function (b, j) {
+          b.setAttribute("aria-current", j === i ? "true" : "false");
+        });
+      }
+
+      /* Pinta el archivo y la publicación de esta semana. Se llama al cargar
+         y se vuelve a llamar cuando llegan los textos de la hoja de Google
+         (ver el último script de la página): la rotación de los lunes se
+         recalcula sola con el número de filas que traiga la hoja. */
+      function renderPublicaciones() {
+        idxSemana = ((semanasDesdeEpoca % PUBLICACIONES.length) + PUBLICACIONES.length) % PUBLICACIONES.length;
+        var lista = document.getElementById("archivo-lista");
+        lista.innerHTML = "";
+        PUBLICACIONES.forEach(function (p, i) {
+          var li = document.createElement("li");
+          var btn = document.createElement("button");
+          btn.type = "button";
+          var izq = document.createElement("span");
+          izq.textContent = p.nombre;
+          var der = document.createElement("span");
+          der.className = "cuando" + (i === idxSemana ? " ahora" : "");
+          if (i === idxSemana) {
+            der.textContent = "Esta semana";
+          } else {
+            var diff = (i - idxSemana + PUBLICACIONES.length) % PUBLICACIONES.length;
+            var f = new Date(lunes); f.setDate(f.getDate() + diff * 7);
+            der.textContent = "Semana del " + fmtFecha(f);
+          }
+          btn.appendChild(izq); btn.appendChild(der);
+          btn.addEventListener("click", function () {
+            mostrarPublicacion(i);
+            document.getElementById("publicaciones").scrollIntoView({ behavior: "smooth", block: "start" });
+          });
+          li.appendChild(btn);
+          lista.appendChild(li);
+        });
+
+        document.getElementById("pub-rango").textContent =
+          "Semana del " + fmtFecha(lunes) + " al " + fmtFecha(domingo);
+        mostrarPublicacion(idxSemana);
+      }
+      renderPublicaciones();
+
+      /* ============ Biblioteca crítica: búsqueda y navegación por bloques ============ */
+      (function () {
+        var datos = window.BIBLIOTECA_DATA;
+        var cont = document.getElementById("bib-resultados");
+        var estado = document.getElementById("bib-estado");
+        var btnMas = document.getElementById("bib-mas-btn");
+        var inputBuscar = document.getElementById("bib-buscar");
+        var selBloque = document.getElementById("bib-bloque");
+        if (!datos || !cont || !estado || !btnMas || !inputBuscar || !selBloque) {
+          if (estado) estado.textContent = "La biblioteca no pudo cargarse en este momento.";
+          return;
+        }
+        var BLOQUES = datos.bloques;
+        var CONCEPTOS = datos.conceptos;
+        var POR_PAGINA = 48;
+        var filtrados = CONCEPTOS.slice();
+        var mostrados = 0;
+        var ultimoBloque = -1;
+
+        var optTodos = document.createElement("option");
+        optTodos.value = "-1";
+        optTodos.textContent = "Todos los bloques (1–1000)";
+        selBloque.appendChild(optTodos);
+        BLOQUES.forEach(function (b, i) {
+          var o = document.createElement("option");
+          o.value = String(i);
+          o.textContent = b.t + " (" + b.desde + "–" + b.hasta + ")";
+          selBloque.appendChild(o);
+        });
+
+        function normalizar(s) {
+          return String(s).toLowerCase().normalize("NFD").replace(/[\u0300-\u036f]/g, "");
+        }
+        CONCEPTOS.forEach(function (c) {
+          c._busca = normalizar(c.c + " " + c.a + " " + c.e + " #" + c.n);
+        });
+
+        function tarjeta(c) {
+          var art = document.createElement("article");
+          art.className = "bib-card";
+          var num = document.createElement("p");
+          num.className = "bib-num";
+          num.textContent = "Concepto n.º " + c.n;
+          var h = document.createElement("h4");
+          h.textContent = c.c;
+          var aut = document.createElement("p");
+          aut.className = "bib-autor";
+          aut.textContent = c.a;
+          var ej = document.createElement("p");
+          ej.className = "bib-ej";
+          ej.textContent = c.e;
+          art.appendChild(num); art.appendChild(h); art.appendChild(aut); art.appendChild(ej);
+          return art;
+        }
+
+        function pintarMas() {
+          var fin = Math.min(mostrados + POR_PAGINA, filtrados.length);
+          var frag = document.createDocumentFragment();
+          var gridActual = null;
+          for (var i = mostrados; i < fin; i++) {
+            var c = filtrados[i];
+            if (c.b !== ultimoBloque) {
+              ultimoBloque = c.b;
+              var b = BLOQUES[c.b];
+              var titulo = document.createElement("h3");
+              titulo.className = "bib-bloque-t";
+              var rango = document.createElement("span");
+              rango.className = "rango";
+              rango.textContent = "Conceptos " + b.desde + "–" + b.hasta + " · ";
+              titulo.appendChild(rango);
+              titulo.appendChild(document.createTextNode(b.t.replace(/^[IVXL]+\.\s*/, "")));
+              frag.appendChild(titulo);
+              gridActual = document.createElement("div");
+              gridActual.className = "bib-grid";
+              frag.appendChild(gridActual);
+            }
+            if (!gridActual) {
+              gridActual = cont.querySelector(".bib-grid:last-of-type");
+              if (!gridActual) {
+                gridActual = document.createElement("div");
+                gridActual.className = "bib-grid";
+                frag.appendChild(gridActual);
+              }
+            }
+            gridActual.appendChild(tarjeta(c));
+          }
+          cont.appendChild(frag);
+          mostrados = fin;
+          estado.innerHTML = "";
+          var fuerte = document.createElement("strong");
+          fuerte.textContent = filtrados.length === CONCEPTOS.length
+            ? "1,000 conceptos"
+            : filtrados.length + (filtrados.length === 1 ? " concepto encontrado" : " conceptos encontrados");
+          estado.appendChild(fuerte);
+          estado.appendChild(document.createTextNode(" · mostrando " + mostrados + " de " + filtrados.length + "."));
+          btnMas.hidden = mostrados >= filtrados.length;
+        }
+
+        function aplicarFiltros() {
+          var q = normalizar(inputBuscar.value.trim());
+          var bSel = parseInt(selBloque.value, 10);
+          filtrados = CONCEPTOS.filter(function (c) {
+            if (bSel >= 0 && c.b !== bSel) return false;
+            if (q && c._busca.indexOf(q) === -1) return false;
+            return true;
+          });
+          cont.innerHTML = "";
+          mostrados = 0;
+          ultimoBloque = -1;
+          if (!filtrados.length) {
+            var vacio = document.createElement("div");
+            vacio.className = "bib-vacio";
+            var p = document.createElement("p");
+            p.textContent = "Ningún concepto coincide con esa búsqueda. Prueba con otra palabra, un apellido de autor o elige «Todos los bloques».";
+            vacio.appendChild(p);
+            cont.appendChild(vacio);
+            estado.textContent = "0 conceptos encontrados.";
+            btnMas.hidden = true;
+            return;
+          }
+          pintarMas();
+        }
+
+        var temporizador = null;
+        inputBuscar.addEventListener("input", function () {
+          clearTimeout(temporizador);
+          temporizador = setTimeout(aplicarFiltros, 160);
+        });
+        selBloque.addEventListener("change", aplicarFiltros);
+        btnMas.addEventListener("click", pintarMas);
+        aplicarFiltros();
+      })();
+
+      /* ============ Reproductor flotante: «Discursos de Poder» ============
+         Pequeño y discreto. Aparece desde el inicio en cada visita, en
+         computadora y en teléfono, y NO se oculta solo con el paso del
+         tiempo: permanece en pantalla, desplazándose con suavidad de
+         esquina en esquina para llamar la atención, hasta que el visitante
+         lo toca: reproducirlo (lo lleva a la biblioteca de podcast) o
+         cerrarlo con la × solo lo esconde por esta visita. La única forma
+         de que deje de aparecer en visitas futuras es pulsar «Ya lo vi»,
+         que guarda esa decisión en este mismo aparato/navegador. El título,
+         la etiqueta, la descripción y los enlaces del video llegan de la
+         hoja de Google (ver el último script de la página), y el «Ya lo vi»
+         se guarda por video, según su enlace: si en la hoja se cambia el
+         video, el nuevo vuelve a aparecerle a todos. */
+      (function () {
+        var flot = document.getElementById("flotante");
+        var btnCerrar = document.getElementById("flot-cerrar");
+        var btnVisto = document.getElementById("flot-visto");
+        var flotVideo = document.getElementById("flot-video");
+        var flotMedia = flot ? flot.querySelector(".flot-media") : null;
+        var flotPlay = flot ? flot.querySelector(".flot-play") : null;
+        var flotTag = document.getElementById("flot-etiqueta");
+        var flotTitulo = document.getElementById("flot-titulo");
+        var flotDesc = document.getElementById("flot-descripcion");
+        if (!flot || !btnCerrar) return;
+
+        var VIDEO_INICIAL = "assets/discursos-de-poder.mp4";
+        var videoIdActual = VIDEO_INICIAL;
+        var CLAVE_VISTO_ANTIGUA = "polimatas:discursos-de-poder-visto:v1";
+        function claveVisto() { return "polimatas:visto:" + videoIdActual; }
+        function yaLoVio() {
+          try {
+            if (window.localStorage.getItem(claveVisto()) === "1") return true;
+            if (videoIdActual === VIDEO_INICIAL && window.localStorage.getItem(CLAVE_VISTO_ANTIGUA) === "1") return true;
+            return false;
+          } catch (e) { return false; }
+        }
+        function marcarComoVisto() {
+          try { window.localStorage.setItem(claveVisto(), "1"); } catch (e) {}
+        }
+
+        var reduceMov = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+        var terminado = false;
+        var temporizadorTour = null;
+
+        function detenerTour() {
+          if (temporizadorTour) { window.clearTimeout(temporizadorTour); temporizadorTour = null; }
+        }
+        function ocultar() {
+          if (terminado) return;
+          terminado = true;
+          detenerTour();
+          if (flotVideo) { try { flotVideo.pause(); } catch (e) {} }
+          flot.classList.remove("visible");
+          window.setTimeout(function () { flot.hidden = true; }, 380);
+        }
+        function irABiblioteca() {
+          if (terminado) return;
+          ocultar();
+          var destino = document.getElementById("podcast");
+          if (destino) destino.scrollIntoView({ behavior: "smooth", block: "start" });
+          var sv = document.getElementById("pod-video");
+          if (sv && sv.tagName === "VIDEO") {
+            var intento = sv.play();
+            if (intento && intento.catch) intento.catch(function () {});
+          }
+        }
+
+        /* Recorrido por las esquinas, en el sentido de las manecillas del
+           reloj: abajo-derecha → arriba-derecha → arriba-izquierda →
+           abajo-izquierda → … Se queda unos segundos en cada esquina y se
+           desplaza despacio hasta la siguiente. Arriba deja libre la barra
+           superior fija y abajo, en el teléfono, la barra fija de botones. */
+        var orden = ["br", "tr", "tl", "bl"];
+        var indiceEsquina = 0;
+        var enPausa = false; /* cursor encima o foco dentro: no se mueve */
+
+        function posicionEsquina(nombre) {
+          var margen = 12;
+          var ancho = flot.offsetWidth || 180;
+          var alto = flot.offsetHeight || 205;
+          var vw = window.innerWidth || 360;
+          var vh = window.innerHeight || 640;
+          var esMovil = vw <= 768;
+          var arriba = 72;
+          var abajo = esMovil ? 94 : 16;
+          var xIzq = margen;
+          var xDer = Math.max(margen, vw - ancho - margen);
+          var yArr = arriba;
+          var yAba = Math.max(arriba, vh - alto - abajo);
+          if (nombre === "tr") return { x: xDer, y: yArr };
+          if (nombre === "tl") return { x: xIzq, y: yArr };
+          if (nombre === "bl") return { x: xIzq, y: yAba };
+          return { x: xDer, y: yAba };
+        }
+        function colocar(nombre, inmediato) {
+          var p = posicionEsquina(nombre);
+          if (inmediato) flot.style.transition = "none";
+          flot.style.right = "auto";
+          flot.style.bottom = "auto";
+          flot.style.left = p.x + "px";
+          flot.style.top = p.y + "px";
+          if (inmediato) {
+            void flot.offsetWidth; /* aplica la posición sin animar */
+            flot.style.transition = "";
+          }
+        }
+        function siguienteEsquina() {
+          temporizadorTour = null;
+          if (terminado) return;
+          if (!enPausa && !document.hidden) {
+            indiceEsquina = (indiceEsquina + 1) % orden.length;
+            colocar(orden[indiceEsquina], false);
+          }
+          temporizadorTour = window.setTimeout(siguienteEsquina, 6200);
+        }
+        function iniciarTour() {
+          if (reduceMov || terminado) return;
+          detenerTour();
+          temporizadorTour = window.setTimeout(siguienteEsquina, 6200);
+        }
+
+        flot.addEventListener("pointerenter", function () { enPausa = true; });
+        flot.addEventListener("pointerleave", function () { enPausa = false; });
+        flot.addEventListener("focusin", function () { enPausa = true; });
+        flot.addEventListener("focusout", function () { enPausa = false; });
+
+        var temporizadorResize = null;
+        window.addEventListener("resize", function () {
+          if (terminado || flot.hidden) return;
+          window.clearTimeout(temporizadorResize);
+          temporizadorResize = window.setTimeout(function () {
+            colocar(orden[indiceEsquina], true);
+          }, 180);
+        });
+
+        /* Aparece al poco de entrar, desde el inicio (sin esperar a que el
+           visitante baje por la página), en la esquina inferior derecha, y
+           ya no se va solo: ni por tiempo ni por salir y volver a entrar.
+           Solo deja de aparecer si antes pulsó «Ya lo vi». */
+        function mostrar() {
+          if (terminado || yaLoVio()) return;
+          flot.hidden = false;
+          colocar(orden[0], true);
+          window.requestAnimationFrame(function () {
+            flot.classList.add("visible");
+          });
+          if (flotVideo && !reduceMov) {
+            var prev = flotVideo.play();
+            if (prev && prev.catch) prev.catch(function () {});
+          }
+          iniciarTour();
+        }
+        window.setTimeout(mostrar, 900);
+
+        /* Enlaza la vista previa actual del flotante. La vista previa puede
+           cambiar cuando la hoja de Google trae otro video, por eso los
+           eventos se registran aquí y no una sola vez. */
+        function enlazarFlotVideo(v) {
+          flotVideo = v || null;
+          if (!flotVideo) return;
+          /* Tocar la vista previa = reproducir: el flotante desaparece y el video suena en la biblioteca */
+          flotVideo.addEventListener("click", irABiblioteca);
+          /* Si el visitante pausa la vista previa, también cuenta como que decidió verlo */
+          flotVideo.addEventListener("pause", function () {
+            if (!terminado && !document.hidden && flot.classList.contains("visible")) irABiblioteca();
+          });
+        }
+        enlazarFlotVideo(flotVideo);
+
+        function idYouTube(url) {
+          var m = String(url || "").match(/(?:youtube\.com\/(?:watch\?[^#]*v=|embed\/|shorts\/|live\/)|youtu\.be\/)([\w-]{6,})/);
+          return m ? m[1] : "";
+        }
+
+        /* Aplica el video que viene de la hoja de Google al reproductor
+           flotante y a la sección de video de la biblioteca de podcast:
+           título, etiqueta, descripción y enlaces. Si el tipo es «youtube»
+           y el enlace es de YouTube, se usa el reproductor incrustado de
+           YouTube; si es «archivo», se reproduce el archivo como siempre. */
+        window.aplicarVideoHoja = function (datos) {
+          if (!datos || !datos.video) return;
+          var idYT = datos.tipo === "youtube" ? idYouTube(datos.video) : "";
+          var esYT = !!idYT;
+          var cambio = datos.video !== videoIdActual;
+          videoIdActual = datos.video;
+
+          if (flotTag && datos.etiqueta) flotTag.textContent = datos.etiqueta;
+          if (datos.titulo) {
+            if (flotTitulo) flotTitulo.textContent = datos.titulo;
+            flot.setAttribute("aria-label", "Video destacado: " + datos.titulo);
+          }
+          if (flotDesc && datos.descripcion) flotDesc.textContent = datos.descripcion;
+
+          /* Medio del flotante: se reconstruye conservando el botón de cerrar */
+          if (flotMedia) {
+            var hijos = Array.prototype.slice.call(flotMedia.children);
+            hijos.forEach(function (h) { if (h !== btnCerrar) flotMedia.removeChild(h); });
+            if (esYT) {
+              var ifr = document.createElement("iframe");
+              ifr.className = "flot-yt";
+              ifr.src = "https://www.youtube-nocookie.com/embed/" + idYT + "?autoplay=1&mute=1&loop=1&playlist=" + idYT + "&playsinline=1&rel=0";
+              ifr.title = datos.titulo || "Video destacado";
+              ifr.setAttribute("allow", "autoplay; encrypted-media; picture-in-picture");
+              ifr.setAttribute("allowfullscreen", "");
+              flotMedia.appendChild(ifr);
+              if (flotPlay) flotMedia.appendChild(flotPlay);
+              var captura = document.createElement("button");
+              captura.type = "button";
+              captura.className = "flot-captura";
+              captura.setAttribute("aria-label", "Ver el video completo en la biblioteca de podcast");
+              captura.addEventListener("click", irABiblioteca);
+              flotMedia.appendChild(captura);
+              flotMedia.appendChild(btnCerrar);
+              enlazarFlotVideo(null);
+            } else {
+              var nv = document.createElement("video");
+              nv.id = "flot-video";
+              nv.muted = true;
+              nv.loop = true;
+              nv.playsInline = true;
+              nv.preload = "metadata";
+              if (datos.poster) nv.poster = datos.poster;
+              nv.setAttribute("aria-label", "Vista previa en silencio del video " + (datos.titulo || "") + ". Tócala para verlo completo, con sonido, en la biblioteca de podcast.");
+              var nsrc = document.createElement("source");
+              nsrc.src = datos.video;
+              nsrc.type = "video/mp4";
+              nv.appendChild(nsrc);
+              flotMedia.appendChild(nv);
+              if (flotPlay) flotMedia.appendChild(flotPlay);
+              flotMedia.appendChild(btnCerrar);
+              enlazarFlotVideo(nv);
+              if (flot.classList.contains("visible") && !reduceMov) {
+                var pv = nv.play();
+                if (pv && pv.catch) pv.catch(function () {});
+              }
+            }
+          }
+
+          /* Sección de video de la biblioteca de podcast */
+          var pe = document.getElementById("pod-etiqueta");
+          if (pe && datos.etiqueta) pe.textContent = datos.etiqueta;
+          var pt = document.getElementById("pod-titulo");
+          if (pt && datos.titulo) pt.textContent = datos.titulo;
+          var pd = document.getElementById("pod-descripcion");
+          if (pd && datos.descripcion) pd.textContent = datos.descripcion;
+          var podViejo = document.getElementById("pod-video");
+          if (podViejo && podViejo.parentNode) {
+            if (esYT) {
+              var pifr = document.createElement("iframe");
+              pifr.id = "pod-video";
+              pifr.className = "pod-yt";
+              pifr.src = "https://www.youtube-nocookie.com/embed/" + idYT + "?rel=0";
+              pifr.title = datos.titulo || "Video";
+              pifr.setAttribute("allow", "accelerometer; autoplay; encrypted-media; gyroscope; picture-in-picture");
+              pifr.setAttribute("allowfullscreen", "");
+              pifr.loading = "lazy";
+              podViejo.parentNode.replaceChild(pifr, podViejo);
+            } else if (podViejo.tagName === "VIDEO") {
+              if (datos.poster) podViejo.setAttribute("poster", datos.poster);
+              var psrc = podViejo.querySelector("source");
+              if (psrc && psrc.getAttribute("src") !== datos.video) {
+                psrc.setAttribute("src", datos.video);
+                podViejo.load();
+              }
+            } else {
+              var pvid = document.createElement("video");
+              pvid.id = "pod-video";
+              pvid.controls = true;
+              pvid.preload = "none";
+              pvid.playsInline = true;
+              if (datos.poster) pvid.poster = datos.poster;
+              var ps2 = document.createElement("source");
+              ps2.src = datos.video;
+              ps2.type = "video/mp4";
+              pvid.appendChild(ps2);
+              podViejo.parentNode.replaceChild(pvid, podViejo);
+            }
+          }
+          var asrc = document.getElementById("pod-audio-src");
+          if (asrc && datos.audio && asrc.getAttribute("src") !== datos.audio) {
+            asrc.setAttribute("src", datos.audio);
+            var ael = document.getElementById("pod-audio-el");
+            if (ael) ael.load();
+          }
+
+          /* Si es un video nuevo, el «Ya lo vi» del anterior no cuenta:
+             el nuevo vuelve a aparecer; si ya lo vio, se queda oculto. */
+          if (cambio) {
+            if (yaLoVio()) {
+              ocultar();
+            } else if (flot.hidden || !flot.classList.contains("visible")) {
+              terminado = false;
+              mostrar();
+            }
+          }
+        };
+        btnCerrar.addEventListener("click", function (ev) {
+          ev.stopPropagation();
+          ocultar();
+        });
+        if (btnVisto) {
+          btnVisto.addEventListener("click", function (ev) {
+            ev.stopPropagation();
+            marcarComoVisto();
+            ocultar();
+          });
+        }
+      })();
+    </script>
+
+    <script>
+      /* ============ Conexión con la hoja de Google «Polímatas — Contenido de la página» ============
+         En cada visita, la página lee los CSV públicos de la hoja:
+         - Pestaña «Polimatas»: los textos de «El polímata de la semana»,
+           una fila por polímata. La rotación de los lunes se recalcula con
+           las filas que traiga la hoja: agregar una fila la suma a la
+           rotación sin tocar la página.
+         - Pestaña «Video»: título, etiqueta, descripción, tipo y enlaces
+           del video del reproductor flotante y de la biblioteca de podcast.
+         Si la hoja no se puede leer (sin internet, Google caído), la página
+         se queda con los textos y el video que ya trae guardados. */
+      (function () {
+        var URL_TEXTOS = "https://docs.google.com/spreadsheets/d/1QLkqYszEUwX27Vk018Kb7r2y461rxlN1jtDc9Uc8cXY/export?format=csv&gid=1571815886";
+        var URL_VIDEO = "https://docs.google.com/spreadsheets/d/1QLkqYszEUwX27Vk018Kb7r2y461rxlN1jtDc9Uc8cXY/export?format=csv&gid=1470864287";
+
+        /* Analizador CSV estándar (RFC 4180): respeta los campos entre
+           comillas, las comillas dobles escapadas y los saltos de línea
+           dentro de un campo; no es una simple división por comas. */
+        function analizarCSV(texto) {
+          var filas = [];
+          var fila = [];
+          var campo = "";
+          var enComillas = false;
+          function finCampo() { fila.push(campo); campo = ""; }
+          function finFila() { finCampo(); filas.push(fila); fila = []; }
+          var i = 0;
+          var n = texto.length;
+          while (i < n) {
+            var c = texto.charAt(i);
+            if (enComillas) {
+              if (c === '"') {
+                if (texto.charAt(i + 1) === '"') { campo += '"'; i += 2; }
+                else { enComillas = false; i += 1; }
+              } else { campo += c; i += 1; }
+            } else if (c === '"') {
+              enComillas = true; i += 1;
+            } else if (c === ",") {
+              finCampo(); i += 1;
+            } else if (c === "\r") {
+              i += 1;
+            } else if (c === "\n") {
+              finFila(); i += 1;
+            } else {
+              campo += c; i += 1;
+            }
+          }
+          if (campo !== "" || fila.length) finFila();
+          return filas;
+        }
+
+        /* Convierte las filas en objetos usando la primera fila como
+           encabezados (en minúsculas), y salta las filas vacías. */
+        function filasAObjetos(filas) {
+          if (!filas.length) return [];
+          var enc = filas[0].map(function (c) { return String(c).trim().toLowerCase(); });
+          var salida = [];
+          for (var i = 1; i < filas.length; i++) {
+            var f = filas[i];
+            var vacia = true;
+            for (var j = 0; j < f.length; j++) { if (String(f[j]).trim()) { vacia = false; break; } }
+            if (vacia) continue;
+            var o = {};
+            enc.forEach(function (nombre, k) { o[nombre] = f[k] != null ? String(f[k]).trim() : ""; });
+            salida.push(o);
+          }
+          return salida;
+        }
+
+        function leerCSV(url) {
+          return fetch(url, { credentials: "omit" }).then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.text();
+          }).then(function (t) { return filasAObjetos(analizarCSV(t)); });
+        }
+
+        /* --- Textos del lunes: pestaña «Polimatas» --- */
+        leerCSV(URL_TEXTOS).then(function (filas) {
+          var pubs = [];
+          filas.forEach(function (f) {
+            var nombre = f["nombre"] || "";
+            var titulo = f["título"] || f["titulo"] || "";
+            if (!nombre || !titulo) return;
+            var cuerpo = [];
+            if (f["párrafo 1"]) cuerpo.push(f["párrafo 1"]);
+            if (f["párrafo 2"]) cuerpo.push(f["párrafo 2"]);
+            pubs.push({
+              nombre: nombre,
+              datos: f["datos"] || "",
+              titulo: titulo,
+              cuerpo: cuerpo,
+              idea: f["idea para el movimiento"] || ""
+            });
+          });
+          if (pubs.length && typeof PUBLICACIONES !== "undefined" && typeof renderPublicaciones === "function") {
+            PUBLICACIONES.length = 0;
+            pubs.forEach(function (p) { PUBLICACIONES.push(p); });
+            renderPublicaciones();
+          }
+        }).catch(function () { /* Respaldo: los textos guardados en la página */ });
+
+        /* --- Video: pestaña «Video» --- */
+        leerCSV(URL_VIDEO).then(function (filas) {
+          if (!filas.length) return;
+          var f = filas[0];
+          var datos = {
+            titulo: f["título"] || f["titulo"] || "",
+            etiqueta: f["etiqueta"] || "",
+            descripcion: f["descripción"] || f["descripcion"] || "",
+            tipo: (f["tipo"] || "").toLowerCase(),
+            video: f["enlace del video"] || "",
+            poster: f["enlace del póster"] || f["enlace del poster"] || "",
+            audio: f["enlace del audio"] || ""
+          };
+          if (datos.titulo && datos.video && typeof window.aplicarVideoHoja === "function") {
+            window.aplicarVideoHoja(datos);
+          }
+        }).catch(function () { /* Respaldo: el video guardado en la página */ });
+      })();
+    </script>
+  </body>
+</html>
